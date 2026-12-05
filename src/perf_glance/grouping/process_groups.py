@@ -698,7 +698,7 @@ def group_processes(
             # Tool rules with build = false (servers) keep their plain name.
             is_build = any(pid_tool_is_build.get(p.pid, True) for p in procs)
             if len(procs) > 1 and is_build:
-                name = f"{name} build ({len(procs)} procs)"
+                name = f"{name} ({len(procs)} procs)"
         else:
             if rest.startswith("exe:"):
                 exe_part = rest[4:].rsplit(":", 1)[0]

@@ -124,7 +124,7 @@ Optional fields:
 3. `cmdline`: case-insensitive substring filter. Rules with `cmdline` take
    precedence over exe-only rules for the same exe, regardless of file order.
 4. `build` (default `true`): when `false` (long-running servers), a multi-process
-   group keeps its plain `name` instead of `"<name> build (N procs)"`.
+   group keeps its plain `name` instead of `"<name> (N procs)"`.
 5. `exe_regex`: Python regular expression, matched case-insensitively against the
    whole executable name (no path). The rule matches if `exe` is equal **or**
    `exe_regex` matches. Use it for versioned or target-prefixed names. Prefer

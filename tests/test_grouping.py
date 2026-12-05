@@ -298,7 +298,7 @@ def test_tool_not_reclaimed_from_cursor_gui() -> None:
 
 
 def test_tool_build_label() -> None:
-    """Multiple tool procs get 'build (N procs)' label."""
+    """Multiple tool procs get a '<name> (N procs)' label."""
     from perf_glance.grouping.process_groups import group_processes
 
     processes = [
@@ -309,7 +309,7 @@ def test_tool_build_label() -> None:
     groups = group_processes(processes, RAM, config, None)
     lean = [g for g in groups if "lean" in g.name.lower()]
     assert len(lean) == 1
-    assert "build" in lean[0].name.lower()
+    assert lean[0].name == "Lean (5 procs)"
     assert lean[0].proc_count == 5
 
 
@@ -884,7 +884,7 @@ def test_lean_server_separate_from_lean_build() -> None:
     names = {g.name: g for g in groups if g.category == "tool"}
     assert "Lean server" in names
     assert names["Lean server"].proc_count == 3
-    assert "Lean build (2 procs)" in names
+    assert "Lean (2 procs)" in names
 
 
 def test_rust_and_go_servers_separate_from_builds() -> None:
@@ -904,6 +904,6 @@ def test_rust_and_go_servers_separate_from_builds() -> None:
     groups = group_processes(processes, RAM, _minimal_config(), None)
     names = {g.name: g.proc_count for g in groups if g.category == "tool"}
     assert names.get("Rust server") == 2
-    assert names.get("Rust build (2 procs)") == 2
+    assert names.get("Rust (2 procs)") == 2
     assert names.get("Go server") == 2
     assert names.get("Go") == 1

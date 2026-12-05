@@ -170,7 +170,7 @@ def test_selected_individual_process_for_pid_leaf_or_single_process_rows() -> No
     assert section.selected_individual_process() is make_proc
 
     group = ProcessGroup(
-        name="Lean build (2 procs)",
+        name="Lean (2 procs)",
         proc_count=2,
         cpu_pct=2.0,
         mem_bytes=2,
