@@ -145,3 +145,35 @@ name = "Lean"
     assert by_id["Lean server"].build is False
     assert by_id["Lean"].cmdline == ""
     assert by_id["Lean"].build is True
+
+
+def test_tool_exe_regex_key(tmp_path) -> None:
+    builtin = tmp_path / "builtin"
+    _write(
+        builtin / "10-base.toml",
+        """schema_version = 1
+[[tool]]
+id = "tool.regex_only"
+exe_regex = '(.+-)?gcc(-\\d+)?'
+name = "GCC"
+
+[[tool]]
+id = "tool.bad"
+exe_regex = '(unclosed'
+name = "Bad"
+
+[[tool]]
+id = "tool.none"
+name = "Nothing"
+""",
+    )
+    rules = load_grouping_rules(
+        builtin_rules_dir=builtin,
+        system_rules_dir=tmp_path / "system",
+        user_rules_dir=tmp_path / "user",
+    )
+    by_name = {t.name: t for t in rules.tools}
+    assert by_name["GCC"].exe == ""
+    assert by_name["GCC"].exe_regex == r"(.+-)?gcc(-\d+)?"
+    assert "Bad" not in by_name  # invalid regex: rule dropped with a warning
+    assert "Nothing" not in by_name  # neither exe nor exe_regex

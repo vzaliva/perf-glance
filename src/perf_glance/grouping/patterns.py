@@ -25,4 +25,5 @@ class ToolPattern:
     category: str = ""
     cmdline: str = ""
     build: bool = True  # False for long-running servers: no "build (N procs)" label
+    exe_regex: str = ""  # optional: case-insensitive full match on exe (alternative to exact exe)
 

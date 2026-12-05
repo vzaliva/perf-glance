@@ -322,13 +322,19 @@ def _match_tool(
     Patterns with a ``cmdline`` filter (case-insensitive substring) take
     precedence over exe-only patterns, regardless of rule order, so e.g.
     ``lean --server`` can be split from plain ``lean`` builds.
+
+    A pattern matches when ``exe`` equals the effective exe or its optional
+    ``exe_regex`` full-matches it (case-insensitive), e.g. versioned/target-
+    prefixed names like ``x86_64-linux-gnu-gcc-15``.
     """
     effective_lower = effective.lower()
     cmdline_lower = (cmdline or "").lower()
     fallback: tuple[str, str, bool] | None = None
     for pattern in tool_patterns:
-        if effective_lower != pattern.exe.lower():
-            continue
+        if not pattern.exe or effective_lower != pattern.exe.lower():
+            exe_regex = getattr(pattern, "exe_regex", "") or ""
+            if not exe_regex or not effective_lower or not re.fullmatch(exe_regex, effective_lower, re.IGNORECASE):
+                continue
         result = (pattern.name, pattern.category or "compiler", bool(getattr(pattern, "build", True)))
         pat_cmdline = getattr(pattern, "cmdline", "") or ""
         if pat_cmdline:

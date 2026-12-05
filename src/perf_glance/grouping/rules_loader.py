@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from functools import lru_cache
 import logging
+import re
 from pathlib import Path
 import tomllib
 from typing import Any
@@ -162,17 +163,27 @@ def _parse_app(path: Path, entry: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def _parse_tool(path: Path, entry: dict[str, Any]) -> dict[str, Any] | None:
-    _warn_unknown_keys(path, "tool", entry, {"id", "enabled", "exe", "name", "category", "cmdline", "build"})
+    _warn_unknown_keys(
+        path, "tool", entry, {"id", "enabled", "exe", "exe_regex", "name", "category", "cmdline", "build"}
+    )
     rid = str(entry.get("id", "")).strip()
     exe = _norm_key(str(entry.get("exe", "")))
+    exe_regex = str(entry.get("exe_regex", "")).strip()
     name = str(entry.get("name", "")).strip()
-    if not rid or not exe or not name:
-        _warn(path, "tool", "missing required keys id/exe/name")
+    if not rid or not (exe or exe_regex) or not name:
+        _warn(path, "tool", "missing required keys id/name and exe or exe_regex")
         return None
+    if exe_regex:
+        try:
+            re.compile(exe_regex)
+        except re.error as e:
+            _warn(path, f"tool:{rid}", f"invalid exe_regex {exe_regex!r}: {e}")
+            return None
     return {
         "id": rid,
         "enabled": bool(entry.get("enabled", True)),
         "exe": exe,
+        "exe_regex": exe_regex,
         "name": name,
         "category": str(entry.get("category", "")).strip(),
         "cmdline": str(entry.get("cmdline", "")).strip(),
@@ -460,6 +471,7 @@ def _compile(state: _RawState) -> CompiledRules:
                 category=entry["category"],
                 cmdline=entry["cmdline"],
                 build=entry["build"],
+                exe_regex=entry["exe_regex"],
             )
         )
 

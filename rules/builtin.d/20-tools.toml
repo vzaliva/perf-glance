@@ -63,11 +63,6 @@ exe = "coqchk"
 name = "Coq"
 category = "compiler"
 
-[[tool]]
-id = "tool.coqidetop"
-exe = "coqidetop"
-name = "Coq"
-category = "compiler"
 
 [[tool]]
 id = "tool.rocq"
@@ -80,6 +75,70 @@ id = "tool.rocqc"
 exe = "rocqc"
 name = "Rocq"
 category = "compiler"
+
+# Rocq 9: `rocq compile`, `coqc` and `coqtop` exec `rocqworker --kind=...`,
+# so compilation shows up as rocqworker processes.
+[[tool]]
+id = "tool.rocqworker"
+exe = "rocqworker"
+name = "Rocq"
+category = "compiler"
+
+[[tool]]
+id = "tool.rocqchk"
+exe = "rocqchk"
+name = "Rocq"
+category = "compiler"
+
+[[tool]]
+id = "tool.coqdep"
+exe = "coqdep"
+name = "Rocq"
+category = "build"
+
+# Rocq/Coq language servers and IDE backends (vsrocq, coq-lsp, CoqIDE),
+# split from builds like "Lean server"; `build = false` keeps the plain name.
+[[tool]]
+id = "tool.coqidetop"
+exe = "coqidetop"
+name = "Rocq server"
+category = "lsp"
+build = false
+
+[[tool]]
+id = "tool.coqidetop_opt"
+exe = "coqidetop.opt"
+name = "Rocq server"
+category = "lsp"
+build = false
+
+[[tool]]
+id = "tool.vsrocqtop"
+exe = "vsrocqtop"
+name = "Rocq server"
+category = "lsp"
+build = false
+
+[[tool]]
+id = "tool.vsrocqtop_proof_worker"
+exe = "vsrocqtop_proof_worker.opt"
+name = "Rocq server"
+category = "lsp"
+build = false
+
+[[tool]]
+id = "tool.vsrocqtop_tactic_worker"
+exe = "vsrocqtop_tactic_worker.opt"
+name = "Rocq server"
+category = "lsp"
+build = false
+
+[[tool]]
+id = "tool.coq_lsp"
+exe = "coq-lsp"
+name = "Rocq server"
+category = "lsp"
+build = false
 
 [[tool]]
 id = "tool.dune"
@@ -123,21 +182,103 @@ exe = "ocamlyacc"
 name = "OCaml"
 category = "compiler"
 
+# opam installs `ocamlopt` etc. as symlinks to native `.opt` (or bytecode
+# `.byte`) binaries, so running processes carry the suffixed name.
+
+[[tool]]
+id = "tool.ocamlopt_opt"
+exe = "ocamlopt.opt"
+name = "OCaml"
+category = "compiler"
+
+[[tool]]
+id = "tool.ocamlopt_byte"
+exe = "ocamlopt.byte"
+name = "OCaml"
+category = "compiler"
+
+[[tool]]
+id = "tool.ocamlc_opt"
+exe = "ocamlc.opt"
+name = "OCaml"
+category = "compiler"
+
+[[tool]]
+id = "tool.ocamlc_byte"
+exe = "ocamlc.byte"
+name = "OCaml"
+category = "compiler"
+
+[[tool]]
+id = "tool.ocamldep_opt"
+exe = "ocamldep.opt"
+name = "OCaml"
+category = "compiler"
+
+[[tool]]
+id = "tool.ocamldep_byte"
+exe = "ocamldep.byte"
+name = "OCaml"
+category = "compiler"
+
+[[tool]]
+id = "tool.ocamllex_opt"
+exe = "ocamllex.opt"
+name = "OCaml"
+category = "compiler"
+
+[[tool]]
+id = "tool.ocamllex_byte"
+exe = "ocamllex.byte"
+name = "OCaml"
+category = "compiler"
+
+[[tool]]
+id = "tool.ocamlmklib"
+exe = "ocamlmklib"
+name = "OCaml"
+category = "compiler"
+
+[[tool]]
+id = "tool.ocamlmklib_opt"
+exe = "ocamlmklib.opt"
+name = "OCaml"
+category = "compiler"
+
+[[tool]]
+id = "tool.menhir"
+exe = "menhir"
+name = "OCaml"
+category = "compiler"
+
 [[tool]]
 id = "tool.opam"
 exe = "opam"
 name = "opam"
 category = "build"
 
+# opam's build sandbox (bwrap with its private /opam-tmp); bare bwrap is
+# also used by other sandboxes, so match on the opam-specific cmdline.
+[[tool]]
+id = "tool.opam_sandbox"
+exe = "bwrap"
+cmdline = "/opam-tmp"
+name = "opam"
+category = "build"
+
+# `exe_regex` also catches versioned / target-prefixed drivers, e.g. Debian
+# and Ubuntu's `gcc` -> `x86_64-linux-gnu-gcc-15`, `g++-14`, cross compilers.
 [[tool]]
 id = "tool.gcc"
 exe = "gcc"
+exe_regex = '(.+-)?gcc(-\d+(\.\d+)*)?'
 name = "GCC"
 category = "compiler"
 
 [[tool]]
 id = "tool.gxx"
 exe = "g++"
+exe_regex = '(.+-)?g\+\+(-\d+(\.\d+)*)?'
 name = "GCC"
 category = "compiler"
 
@@ -168,6 +309,12 @@ category = "compiler"
 [[tool]]
 id = "tool.ld"
 exe = "ld"
+name = "Linker"
+category = "compiler"
+
+[[tool]]
+id = "tool.collect2"
+exe = "collect2"
 name = "Linker"
 category = "compiler"
 
@@ -242,6 +389,13 @@ category = "build"
 id = "tool.make"
 exe = "make"
 name = "Make"
+category = "build"
+
+# remake: make replacement bundled with Flocq, Coquelicot, Gappa, ...
+[[tool]]
+id = "tool.remake"
+exe = "remake"
+name = "Remake"
 category = "build"
 
 [[tool]]

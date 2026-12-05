@@ -114,7 +114,7 @@ Use for build/dev/runtime tools in Layer 2.
 Required fields:
 
 1. `id`
-2. `exe`
+2. `exe` and/or `exe_regex`
 3. `name`
 
 Optional fields:
@@ -125,6 +125,11 @@ Optional fields:
    precedence over exe-only rules for the same exe, regardless of file order.
 4. `build` (default `true`): when `false` (long-running servers), a multi-process
    group keeps its plain `name` instead of `"<name> build (N procs)"`.
+5. `exe_regex`: Python regular expression, matched case-insensitively against the
+   whole executable name (no path). The rule matches if `exe` is equal **or**
+   `exe_regex` matches. Use it for versioned or target-prefixed names. Prefer
+   TOML literal strings (`'...'`) so backslashes need no escaping. An invalid
+   regex disables the rule with a warning.
 
 ```toml
 [[tool]]
@@ -132,6 +137,14 @@ id = "build.lake"
 exe = "lake"
 name = "Lake"
 category = "build"
+
+# Debian/Ubuntu run gcc as x86_64-linux-gnu-gcc-15
+[[tool]]
+id = "tool.gcc"
+exe = "gcc"
+exe_regex = '(.+-)?gcc(-\d+(\.\d+)*)?'
+name = "GCC"
+category = "compiler"
 
 # Split the Lean language server from Lean builds
 [[tool]]

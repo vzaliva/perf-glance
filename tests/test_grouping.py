@@ -202,6 +202,55 @@ def test_tool_reclaimed_from_claude() -> None:
     assert tool_exes == {"lean", "lake"}
 
 
+def test_opam_build_reclaimed_from_claude() -> None:
+    """opam/Rocq build started by Claude: suffixed OCaml binaries (ocamlopt.opt),
+    Rocq 9 rocqworker, and opam's bwrap sandbox land in tool groups, not Claude."""
+    from perf_glance.grouping.process_groups import group_processes
+
+    processes = [
+        MockProcess(100, 1, "claude", "claude", 1.0, 100_000_000, "claude"),
+        MockProcess(101, 100, "bash", "bash", 0.1, 10_000_000, "bash"),
+        MockProcess(102, 101, "opam", "opam", 10.0, 500_000_000, "opam install --yes rocq-certirocq"),
+        MockProcess(103, 102, "bwrap", "bwrap", 0.0, 2_000_000,
+                    "bwrap --unshare-net --setenv TMPDIR /opam-tmp --tmpfs /opam-tmp dune build -p rocq-runtime"),
+        MockProcess(104, 103, "dune", "dune", 10.0, 170_000_000, "dune build -p rocq-runtime -j 23"),
+        MockProcess(105, 104, "ocamlopt.opt", "/home/u/.opam/sw/bin/ocamlopt.opt", 100.0, 150_000_000,
+                    "/home/u/.opam/sw/bin/ocamlopt.opt -c -impl interp/notation_ops.ml"),
+        MockProcess(106, 102, "make", "make", 0.0, 4_000_000, "make -j 23"),
+        MockProcess(107, 106, "sh", "sh", 0.0, 2_000_000, '/bin/sh -c "rocq" compile -q Foo.v'),
+        MockProcess(108, 107, "rocqworker", "/home/u/.opam/sw/lib/rocq-runtime/rocqworker", 100.0, 400_000_000,
+                    "/home/u/.opam/sw/lib/rocq-runtime/rocqworker --kind=compile -q Foo.v"),
+    ]
+    config = _minimal_config()
+    groups = group_processes(processes, RAM, config, None)
+
+    claude = [g for g in groups if g.category == "app" and g.name.lower() == "claude"]
+    claude_pids = {p.pid for g in claude for p in (g.processes or [])}
+    assert not claude_pids & {102, 103, 104, 105, 106, 108}
+
+    tool_of = {p.pid: g.name for g in groups if g.category == "tool" for p in (g.processes or [])}
+    assert tool_of[105] == "OCaml"
+    assert tool_of[108] == "Rocq"
+    assert tool_of[103] == tool_of[102]  # sandbox joins the opam row
+
+
+def test_rocq_server_split_from_rocq_build() -> None:
+    """vsrocq language server gets its own 'Rocq server' row (build = false)."""
+    from perf_glance.grouping.process_groups import group_processes
+
+    processes = [
+        MockProcess(10, 1, "vsrocqtop", "vsrocqtop", 5.0, 300_000_000, "vsrocqtop"),
+        MockProcess(11, 10, "vsrocqtop_proof_", "vsrocqtop_proof_worker.opt", 50.0, 300_000_000,
+                    "vsrocqtop_proof_worker.opt --kind=proof"),
+        MockProcess(12, 1, "rocqworker", "rocqworker", 100.0, 400_000_000, "rocqworker --kind=compile A.v"),
+    ]
+    config = _minimal_config()
+    groups = group_processes(processes, RAM, config, None)
+    names = {g.name for g in groups if g.category == "tool"}
+    assert "Rocq server" in names
+    assert "Rocq" in names
+
+
 def test_tool_not_reclaimed_from_no_reclaim_agent() -> None:
     """Layer 2 should not reclaim tools from apps with no_tool_reclaim = true (Codex)."""
     from perf_glance.grouping.process_groups import group_processes
@@ -790,6 +839,32 @@ def test_match_tool_cmdline_filter_wins_over_exe_only() -> None:
     assert _match_tool("lean", tools, "lean --server -Dx=0") == ("Lean server", "lsp", False)
     assert _match_tool("lean", tools, "lean Foo.lean") == ("Lean", "compiler", True)
     assert _match_tool("lake", tools, "lake --server") is None
+
+
+def test_match_tool_exe_regex() -> None:
+    """exe_regex full-matches (case-insensitive) as an alternative to exact exe."""
+    from perf_glance.grouping.patterns import ToolPattern
+    from perf_glance.grouping.process_groups import _match_tool
+
+    tools = [ToolPattern(exe="gcc", name="GCC", exe_regex=r"(.+-)?gcc(-\d+(\.\d+)*)?")]
+    for exe in ("gcc", "gcc-15", "x86_64-linux-gnu-gcc-15", "aarch64-linux-gnu-gcc", "GCC-14.2"):
+        assert _match_tool(exe, tools) is not None, exe
+    for exe in ("gcc-ar", "x86_64-linux-gnu-gcc-ar-15", "xgccx", "", "gccgo"):
+        assert _match_tool(exe, tools) is None, exe
+    regex_only = [ToolPattern(exe="", name="GCC", exe_regex=r"gcc(-\d+)?")]
+    assert _match_tool("gcc-15", regex_only) is not None
+    assert _match_tool("", regex_only) is None  # empty exe must not match exe=""
+
+
+def test_builtin_gcc_rules_match_debian_driver_names() -> None:
+    """Builtin rules: Debian/Ubuntu versioned gcc/g++ drivers land in GCC."""
+    from perf_glance.grouping.process_groups import _match_tool
+    from perf_glance.grouping.rules_loader import load_grouping_rules_cached
+
+    tools = load_grouping_rules_cached().tools
+    for exe in ("x86_64-linux-gnu-gcc-15", "x86_64-linux-gnu-g++-15", "g++-14", "gcc", "g++"):
+        m = _match_tool(exe, tools)
+        assert m is not None and m[0] == "GCC", exe
 
 
 def test_lean_server_separate_from_lean_build() -> None:
