@@ -196,3 +196,14 @@ def test_selected_individual_process_for_nested_single_element_group() -> None:
     section._flat_rows = [(root, 0)]
     section._cursor_index = 0
     assert section.selected_individual_process() is only
+
+
+def test_user_filter_keeps_user_plus_rows() -> None:
+    """`u` filter keeps the user's rows and "<user>+" (app with root helpers)."""
+    rows = [
+        ProcessGroup(name="A", proc_count=1, cpu_pct=0, mem_bytes=0, mem_pct=0, user="alice"),
+        ProcessGroup(name="B", proc_count=2, cpu_pct=0, mem_bytes=0, mem_pct=0, user="alice+"),
+        ProcessGroup(name="C", proc_count=1, cpu_pct=0, mem_bytes=0, mem_pct=0, user="root"),
+        ProcessGroup(name="D", proc_count=1, cpu_pct=0, mem_bytes=0, mem_pct=0, user="alicex"),
+    ]
+    assert [g.name for g in ProcessSection._filter_by_user(rows, "alice")] == ["A", "B"]

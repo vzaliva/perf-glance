@@ -158,6 +158,14 @@ exe = "ocamlc"
 name = "OCaml"
 category = "compiler"
 
+# OCaml toplevel running build scripts (dune bootstrap, ocaml-config, ...),
+# often as `ocamlrun .../bin/ocaml script.ml`.
+[[tool]]
+id = "tool.ocaml"
+exe = "ocaml"
+name = "OCaml"
+category = "build"
+
 [[tool]]
 id = "tool.ocamlfind"
 exe = "ocamlfind"
@@ -388,6 +396,8 @@ category = "build"
 [[tool]]
 id = "tool.make"
 exe = "make"
+# gmake: GNU make on BSDs/Homebrew; gnumake: what macOS /usr/bin/make execs.
+exe_regex = '(g|gnu)make'
 name = "Make"
 category = "build"
 

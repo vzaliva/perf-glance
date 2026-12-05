@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import pwd
 import re
+import sys
 from dataclasses import dataclass, field
 
 from perf_glance.grouping.patterns import AppPattern, ToolPattern
@@ -48,6 +49,42 @@ def _uid_to_user(uid: int) -> str:
         return pwd.getpwuid(uid).pw_name
     except (KeyError, OverflowError):
         return str(uid)
+
+
+# First uid of regular (login) accounts: macOS starts at 501, Linux distros at 1000.
+_FIRST_HUMAN_UID = 501 if sys.platform == "darwin" else 1000
+_NOBODY_UIDS = frozenset({65534, 4294967294})  # Linux nobody; macOS nobody (-2)
+
+
+def _is_system_uid(uid: int) -> bool:
+    """True for root and service accounts (daemon users), False for login users."""
+    return uid < _FIRST_HUMAN_UID or uid in _NOBODY_UIDS
+
+
+def _group_user_label(procs: list, prefer_login_user: bool = False) -> str:
+    """User column for a row whose processes may belong to several uids.
+
+    One uid: that user. App rows (prefer_login_user): one login user plus
+    system accounts (root helpers) -> "<user>+". Otherwise root wins: "root",
+    or "root+" when login users' processes are mixed in (other people's session
+    daemons in the shared system row). No root: "system" for service accounts
+    only, "<user>+" for one login user, "users" for several.
+    """
+    uids = {getattr(p, "uid", 0) for p in procs}
+    if not uids:
+        return ""
+    if len(uids) == 1:
+        return _uid_to_user(next(iter(uids)))
+    humans = sorted(u for u in uids if not _is_system_uid(u))
+    if prefer_login_user and len(humans) == 1:
+        return _uid_to_user(humans[0]) + "+"
+    if 0 in uids:
+        return "root+" if humans else "root"
+    if not humans:
+        return "system"
+    if len(humans) == 1:
+        return _uid_to_user(humans[0]) + "+"
+    return "users"
 
 
 def _skip_flags(
@@ -532,7 +569,15 @@ def group_processes(
     for category in system_categories:
         for exe in category.exe:
             system_exes.add(exe)
-    desktop_excluded: frozenset[str] = frozenset(system_exes | generic_set)
+    # Exes claimed by a tool rule (without a cmdline filter) are not apps either:
+    # e.g. macOS /usr/bin/make runs Xcode.app/.../gnumake, which the .app bundle
+    # map would otherwise turn into an "Xcode" app and pull the build under it.
+    unconditional_tools = [t for t in tool_patterns if not (getattr(t, "cmdline", "") or "")]
+    tool_exes = {
+        exe for exe in set(effective_exe_map.values())
+        if exe and _match_tool(exe, unconditional_tools)
+    }
+    desktop_excluded: frozenset[str] = frozenset(system_exes | generic_set | tool_exes)
 
     # pid -> (layer, group_key)  group_key is "name:uid" or category name
     pid_to_assignment: dict[int, tuple[str, str]] = {}
@@ -562,7 +607,10 @@ def group_processes(
         cmdline = proc.cmdline or ""
         uid = proc.uid
 
-        if not proc.cmdline:
+        # Kernel threads have neither cmdline nor exe path. On macOS a non-root
+        # reader sees an empty cmdline for every root daemon, but its exe path
+        # is still known, so those stay matchable by app/system rules.
+        if not proc.cmdline and not getattr(proc, "exe_path", ""):
             continue
 
         # Generic parents (shells, sudo, etc.) are transparent wrappers —
@@ -643,7 +691,7 @@ def group_processes(
     for proc in processes:
         if is_assigned(proc.pid):
             continue
-        if not proc.cmdline:
+        if not proc.cmdline and not getattr(proc, "exe_path", ""):  # see Layer 1
             assign(proc.pid, "system", "Kernel")
             continue
         exe = effective_exe_map[proc.pid]
@@ -663,6 +711,25 @@ def group_processes(
         key = f"exe:{exe}:{uid}" if exe else f"pid:{proc.pid}"
         assign(proc.pid, "other", key)
 
+    # Fold app processes run by system accounts (root helpers, privileged
+    # agents) into the same app's row of a login user: prefer the current
+    # user, else the only login user running that app.
+    app_uids: dict[str, set[int]] = {}
+    for layer, key in pid_to_assignment.values():
+        if layer == "app":
+            name, _, uid_s = key.rpartition(":")
+            app_uids.setdefault(name, set()).add(int(uid_s))
+    for pid, (layer, key) in list(pid_to_assignment.items()):
+        if layer != "app":
+            continue
+        name, _, uid_s = key.rpartition(":")
+        if not _is_system_uid(int(uid_s)):
+            continue
+        humans = {u for u in app_uids.get(name, set()) if not _is_system_uid(u)}
+        target = current_uid if current_uid in humans else (next(iter(humans)) if len(humans) == 1 else None)
+        if target is not None:
+            pid_to_assignment[pid] = ("app", f"{name}:{target}")
+
     # Build key -> list of pids
     key_to_pids: dict[str, list[int]] = {}
     for pid, (layer, key) in pid_to_assignment.items():
@@ -681,7 +748,7 @@ def group_processes(
         cpu_pct = sum(p.cpu_pct for p in procs)
         mem_bytes = sum(p.rss_bytes for p in procs)
         mem_pct = 100.0 * mem_bytes / ram_total_bytes if ram_total_bytes else 0.0
-        user = _uid_to_user(procs[0].uid) if procs else ""
+        user = _group_user_label(procs, prefer_login_user=(layer == "app"))
 
         if layer == "system" and rest == "Kernel":
             name = "Kernel"
@@ -857,7 +924,7 @@ def _build_tree_subgroups(
 
             result.append(ProcessGroup(
                 name=name, proc_count=len(own_procs), cpu_pct=cpu,
-                mem_bytes=mem, mem_pct=mem_pct, user=user,
+                mem_bytes=mem, mem_pct=mem_pct, user=_group_user_label(own_procs, prefer_login_user=(category == "app")) or user,
                 category=category, processes=own_procs,
                 children=sub_children, depth=0,
                 group_key=node_key,

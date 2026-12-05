@@ -19,6 +19,7 @@ class MockProcess:
     cmdline: str
     uid: int = 0
     starttime_ticks: int = 0
+    exe_path: str = ""
 
 
 def _minimal_config(
@@ -252,11 +253,11 @@ def test_rocq_server_split_from_rocq_build() -> None:
 
 
 def test_tool_not_reclaimed_from_no_reclaim_agent() -> None:
-    """Layer 2 should not reclaim tools from apps with no_tool_reclaim = true (Codex)."""
+    """Layer 2 should not reclaim tools from apps with no_tool_reclaim = true (Cursor Agent)."""
     from perf_glance.grouping.process_groups import group_processes
 
     processes = [
-        MockProcess(100, 1, "codex", "codex", 1.0, 100_000_000, "codex"),
+        MockProcess(100, 1, "cursor-agent", "cursor-agent", 1.0, 100_000_000, "cursor-agent"),
         MockProcess(101, 100, "bash", "bash", 0.1, 10_000_000, "bash"),
         MockProcess(102, 101, "lean", "lean", 50.0, 200_000_000, "lean Foo.lean"),
         MockProcess(103, 101, "lake", "lake", 20.0, 80_000_000, "lake build"),
@@ -264,14 +265,43 @@ def test_tool_not_reclaimed_from_no_reclaim_agent() -> None:
     config = _minimal_config()
     groups = group_processes(processes, RAM, config, None)
 
-    codex = [g for g in groups if g.category == "app" and g.name.lower() == "codex"]
-    assert len(codex) == 1
-    codex_exes = {(p.exe or "").lower() for p in (codex[0].processes or [])}
-    assert "lean" in codex_exes
-    assert "lake" in codex_exes
+    agent = [g for g in groups if g.category == "app" and g.name.lower() == "cursor agent"]
+    assert len(agent) == 1
+    agent_exes = {(p.exe or "").lower() for p in (agent[0].processes or [])}
+    assert "lean" in agent_exes
+    assert "lake" in agent_exes
 
     tool_groups = [g for g in groups if g.category == "tool"]
     assert len(tool_groups) == 0
+
+
+def test_build_reclaimed_from_codex() -> None:
+    """Like Claude, Codex (CLI or app-server) does not keep the builds it starts:
+    opam/make/OCaml/Rocq land in tool rows, not in the Codex row."""
+    from perf_glance.grouping.process_groups import group_processes
+
+    processes = [
+        MockProcess(100, 1, "codex", "codex", 1.0, 100_000_000, "codex app-server --listen unix://"),
+        MockProcess(101, 100, "bash", "bash", 0.0, 2_000_000,
+                    "/bin/bash -lc opam exec --switch=sw -- make -j4 all"),
+        MockProcess(102, 101, "make", "make", 0.0, 4_000_000, "make -j4 all"),
+        MockProcess(103, 102, "make", "make", 0.0, 4_000_000, "make -f Makefile.coq real-all"),
+        MockProcess(104, 103, "rocqworker", "/home/u/.opam/sw/lib/rocq-runtime/rocqworker", 100.0,
+                    400_000_000, "/home/u/.opam/sw/lib/rocq-runtime/rocqworker --kind=compile -q Foo.v"),
+        MockProcess(105, 100, "opam", "opam", 5.0, 300_000_000, "opam install --yes rocq-core"),
+        MockProcess(106, 105, "ocamlopt.opt", "/home/u/.opam/sw/bin/ocamlopt.opt", 100.0, 150_000_000,
+                    "/home/u/.opam/sw/bin/ocamlopt.opt -c foo.ml"),
+    ]
+    groups = group_processes(processes, RAM, _minimal_config(), None)
+    tool_of = {p.pid: g.name for g in groups if g.category == "tool" for p in (g.processes or [])}
+    assert tool_of[104] == "Rocq"
+    assert tool_of[106] == "OCaml"
+    assert tool_of[105].startswith("opam")
+    assert tool_of[102].startswith("Make") and tool_of[103].startswith("Make")
+    codex = [g for g in groups if g.category == "app" and g.name == "Codex"]
+    codex_pids = {p.pid for g in codex for p in (g.processes or [])}
+    assert 100 in codex_pids
+    assert not codex_pids & {102, 103, 104, 105, 106}
 
 
 def test_tool_not_reclaimed_from_cursor_gui() -> None:
@@ -907,3 +937,248 @@ def test_rust_and_go_servers_separate_from_builds() -> None:
     assert names.get("Rust (2 procs)") == 2
     assert names.get("Go server") == 2
     assert names.get("Go") == 1
+
+
+# ── macOS: root daemons, app helpers, Xcode toolchain ───────────────────
+
+
+def _row_of(groups: list) -> dict[int, tuple[str, str]]:
+    return {p.pid: (g.name, g.category) for g in groups for p in (g.processes or [])}
+
+
+def test_empty_cmdline_with_exe_path_is_not_kernel() -> None:
+    """macOS root daemons have an empty cmdline for non-root readers but a known
+    exe path: they go to their system category / app rule, not Kernel. Kernel
+    threads (no cmdline, no exe path) stay Kernel."""
+    from perf_glance.grouping.process_groups import group_processes
+
+    processes = [
+        MockProcess(0, 0, "kernel_task", "kernel_task", 1.0, 0, ""),
+        MockProcess(10, 2, "kworker/0:0", "", 0.1, 0, ""),
+        MockProcess(150, 1, "WindowServer", "WindowServer", 5.0, 100_000_000, "",
+                    exe_path="/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer"),
+        MockProcess(151, 1, "com.macpaw.Clean", "com.macpaw.CleanMyMac5.Agent", 0.0, 20_000_000, "",
+                    exe_path="/Library/PrivilegedHelperTools/com.macpaw.CleanMyMac5.Agent"),
+        MockProcess(152, 1, "ArqAgent", "ArqAgent", 0.0, 20_000_000, "",
+                    exe_path="/Applications/Arq.app/Contents/Resources/ArqAgent.app/Contents/MacOS/ArqAgent"),
+    ]
+    groups = group_processes(processes, RAM, _minimal_config(), None)
+    row = _row_of(groups)
+    assert row[0] == ("Kernel", "system")
+    assert row[10] == ("Kernel", "system")
+    assert row[150] == ("Display Server", "system")
+    assert row[151] == ("CleanMyMac", "app")
+    assert row[152] == ("Arq Backup", "app")
+
+
+def test_cleanmymac_and_arq_helpers_join_app_row() -> None:
+    """CleanMyMac's Finder extension and truncated-name menu agent, and Arq's main
+    app, join the same row as the rest of the app."""
+    from perf_glance.grouping.process_groups import group_processes
+
+    cmm = "/Applications/CleanMyMac_5.app"
+    processes = [
+        MockProcess(200, 1, "CleanMyMac_5_HealthMonitor", "CleanMyMac_5_HealthMonitor", 0.0, 10_000_000,
+                    "com.macpaw.CleanMyMac5.HealthMonitor",
+                    exe_path=f"{cmm}/Contents/Library/LoginItems/CleanMyMac_5_HealthMonitor.app/Contents/MacOS/CleanMyMac_5_HealthMonitor"),
+        MockProcess(201, 1, "CleanMyMac_5_FinderSyncExtension", "CleanMyMac_5_FinderSyncExtension", 0.0,
+                    10_000_000, f"{cmm}/Contents/PlugIns/CleanMyMac_5_FinderSyncExtension.appex/Contents/MacOS/x",
+                    exe_path=f"{cmm}/Contents/PlugIns/CleanMyMac_5_FinderSyncExtension.appex/Contents/MacOS/CleanMyMac_5_FinderSyncExtension"),
+        # exe path unreadable: only the 16-char comm name survives
+        MockProcess(202, 1, "CleanMyMac_5_Men", "CleanMyMac_5_Men", 0.0, 10_000_000,
+                    "com.macpaw.CleanMyMac5.Menu"),
+        MockProcess(203, 1, "Arq", "Arq", 0.0, 10_000_000, "/Applications/Arq.app/Contents/MacOS/Arq",
+                    exe_path="/Applications/Arq.app/Contents/MacOS/Arq"),
+        MockProcess(204, 1, "ArqMonitor", "ArqMonitor", 0.0, 10_000_000,
+                    "/Applications/Arq.app/Contents/Resources/ArqMonitor.app/Contents/MacOS/ArqMonitor"),
+        # Linux-shaped negative: an unrelated `arq` (e.g. a Python job queue CLI)
+        MockProcess(205, 1, "arq", "arq", 0.0, 10_000_000, "/usr/bin/arq worker.WorkerSettings", uid=1000),
+    ]
+    groups = group_processes(processes, RAM, _minimal_config(), None)
+    row = _row_of(groups)
+    assert {row[p] for p in (200, 201, 202)} == {("CleanMyMac", "app")}
+    assert row[203] == row[204] == ("Arq Backup", "app")
+    assert row[205][0] != "Arq Backup"
+
+
+def test_xcode_gnumake_and_ocamlrun_build() -> None:
+    """macOS /usr/bin/make execs Xcode.app's gnumake; the bundle map would make it
+    an "Xcode" app row. It goes to Make, and `ocamlrun ../ocamlopt` (OCaml
+    bootstrap) resolves to ocamlopt -> OCaml."""
+    from perf_glance.grouping.process_groups import group_processes
+
+    gnumake = "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake"
+    boot = "/Users/u/.opam/sw/.opam-switch/build/ocaml-variants.4.14.5/boot/ocamlrun"
+    processes = [
+        MockProcess(300, 1, "wezterm-gui", "wezterm-gui", 1.0, 100_000_000, "wezterm-gui"),
+        MockProcess(301, 300, "zsh", "zsh", 0.0, 5_000_000, "-zsh"),
+        MockProcess(302, 301, "gnumake", "gnumake", 0.0, 5_000_000,
+                    "/Applications/Xcode.app/Contents/Developer/usr/bin/make -j7", exe_path=gnumake),
+        MockProcess(303, 302, "gnumake", "gnumake", 0.0, 5_000_000,
+                    "/Applications/Xcode.app/Contents/Developer/usr/bin/make -C lex allopt", exe_path=gnumake),
+        MockProcess(304, 303, "ocamlrun", "ocamlrun", 99.0, 50_000_000,
+                    "../boot/ocamlrun ../ocamlopt -nostdlib -I ../stdlib -c lexer.ml", exe_path=boot),
+        MockProcess(305, 302, "ocamlrun", "ocamlrun", 99.0, 50_000_000,
+                    "./boot/ocamlrun -I stdlib ./boot/ocamlc -c foo.ml", exe_path=boot),
+        # ocamlrun running some other bytecode program is not the OCaml compiler
+        MockProcess(306, 301, "ocamlrun", "ocamlrun", 0.0, 5_000_000, "ocamlrun ./mytool.byte --serve",
+                    exe_path="/usr/local/bin/ocamlrun"),
+    ]
+    groups = group_processes(processes, RAM, _minimal_config(), {"gnumake": "Xcode"})
+    row = _row_of(groups)
+    assert row[303][0].startswith("Make") and row[303][1] == "tool"
+    assert row[304][0].startswith("OCaml") and row[304][1] == "tool"
+    assert row[305][0].startswith("OCaml") and row[305][1] == "tool"
+    assert not row[306][0].startswith("OCaml")
+    assert all(name != "Xcode" for name, _ in row.values())
+
+
+def test_gmake_matches_make_tool() -> None:
+    from perf_glance.grouping.process_groups import _match_tool, load_grouping_rules_cached
+
+    tools = load_grouping_rules_cached().tools
+    for exe in ("make", "gmake", "gnumake"):
+        assert (_match_tool(exe, tools) or ("",))[0] == "Make"
+    assert _match_tool("cmake", tools) is None or _match_tool("cmake", tools)[0] != "Make"
+
+
+def test_xprotect_bundle_is_security_not_app() -> None:
+    """XProtect.app processes would become an "XProtect" app row via the bundle
+    map; they belong to macOS Security."""
+    from perf_glance.grouping.process_groups import group_processes
+
+    base = "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents"
+    processes = [
+        MockProcess(400, 1, "XProtect", "XProtect", 0.0, 10_000_000, "", exe_path=f"{base}/MacOS/XProtect"),
+        MockProcess(401, 1, "XprotectPluginService", "XprotectPluginService", 0.0, 10_000_000,
+                    f"{base}/XPCServices/XprotectPluginService.xpc/Contents/MacOS/XprotectPluginService",
+                    exe_path=f"{base}/XPCServices/XprotectPluginService.xpc/Contents/MacOS/XprotectPluginService"),
+    ]
+    exe_to_app = {"xprotect": "XProtect", "xprotectpluginservice": "XProtect"}
+    groups = group_processes(processes, RAM, _minimal_config(), exe_to_app)
+    row = _row_of(groups)
+    assert row[400] == row[401] == ("macOS Security", "system")
+
+
+def test_desktop_fallback_skips_tool_exes_linux() -> None:
+    """Linux: .desktop apps still match by exe, and a tool exe that also has a
+    .desktop entry stays a tool. Its non-tool children do not become that app."""
+    from perf_glance.grouping.process_groups import group_processes
+
+    processes = [
+        MockProcess(10, 1, "fooview", "fooview", 5.0, 200_000_000, "/usr/bin/fooview", uid=1000,
+                    exe_path="/usr/bin/fooview"),
+        MockProcess(11, 10, "foo-render", "foo-render", 0.5, 20_000_000,
+                    "/usr/lib/fooview/foo-render --parent 10", uid=1000,
+                    exe_path="/usr/lib/fooview/foo-render"),
+        MockProcess(20, 1, "cmake", "cmake", 50.0, 500_000_000, "cmake --build build",
+                    uid=1000, exe_path="/usr/bin/cmake"),
+        MockProcess(21, 20, "foo-gen", "foo-gen", 0.0, 50_000_000, "/opt/foo/bin/foo-gen --out gen.c",
+                    uid=1000, exe_path="/opt/foo/bin/foo-gen"),
+    ]
+    exe_to_app = {"fooview": "Foo Viewer", "cmake": "CMake GUI"}
+    groups = group_processes(processes, RAM, _minimal_config(), exe_to_app)
+    row = {p.pid: (g.name, g.category) for g in groups for p in (g.processes or [])}
+    assert row[10] == row[11] == ("Foo Viewer", "app")
+    assert row[21][0] != "CMake GUI"
+    assert row[20][1] == "tool"
+
+
+def test_smb_server_is_file_services() -> None:
+    """SMB server daemons (Samba smbd on Linux; macOS File Sharing's smbd,
+    rpcsvchost, digest-service as root with empty cmdline) are File Services."""
+    from perf_glance.grouping.process_groups import group_processes
+
+    processes = [
+        MockProcess(500, 1, "smbd", "smbd", 0.0, 20_000_000, "/usr/sbin/smbd --foreground --no-process-group"),
+        MockProcess(501, 1, "smbd", "smbd", 0.0, 10_000_000, "", exe_path="/usr/sbin/smbd"),
+        MockProcess(502, 1, "rpcsvchost", "rpcsvchost", 0.0, 5_000_000, "", exe_path="/usr/libexec/rpcsvchost"),
+        MockProcess(503, 1, "digest-service", "digest-service", 0.0, 5_000_000, "",
+                    exe_path="/usr/libexec/digest-service"),
+    ]
+    groups = group_processes(processes, RAM, _minimal_config(), None)
+    row = {p.pid: g.name for g in groups for p in (g.processes or [])}
+    assert {row[p] for p in (500, 501, 502, 503)} == {"File Services"}
+
+
+# ── Row users: app helpers run by system accounts, mixed-user labels ──────
+
+
+def _uid_env(monkeypatch: pytest.MonkeyPatch) -> tuple[int, int]:
+    """Pin the current uid to a login uid; return (me, other login user)."""
+    from perf_glance.grouping import process_groups as pg
+
+    me = pg._FIRST_HUMAN_UID + 7
+    monkeypatch.setattr(pg.os, "getuid", lambda: me)
+    return me, me + 1
+
+
+def test_root_helper_folds_into_users_app_row(monkeypatch: pytest.MonkeyPatch) -> None:
+    """An app's root-owned helper joins the login user's row of that app; the
+    row is labelled "<user>+" and the helper's sub-row shows root."""
+    from perf_glance.grouping.process_groups import _uid_to_user, group_processes
+
+    me, _ = _uid_env(monkeypatch)
+    processes = [
+        MockProcess(600, 1, "CleanMyMac_5_HealthMonitor", "CleanMyMac_5_HealthMonitor", 0.0, 10_000_000,
+                    "com.macpaw.CleanMyMac5.HealthMonitor", uid=me),
+        MockProcess(601, 1, "CleanMyMac_5_Men", "CleanMyMac_5_Men", 0.0, 10_000_000,
+                    "com.macpaw.CleanMyMac5.Menu", uid=me),
+        MockProcess(602, 1, "com.macpaw.Clean", "com.macpaw.CleanMyMac5.Agent", 0.0, 10_000_000, "",
+                    uid=0, exe_path="/Library/PrivilegedHelperTools/com.macpaw.CleanMyMac5.Agent"),
+        # root-only app: stays its own root row
+        MockProcess(603, 1, "com.adobe.ARMDC.", "com.adobe.ARMDC.Communicator", 0.0, 10_000_000, "",
+                    uid=0, exe_path="/Library/PrivilegedHelperTools/com.adobe.ARMDC.Communicator"),
+    ]
+    groups = group_processes(processes, RAM, _minimal_config(), None)
+    cmm = [g for g in groups if g.name == "CleanMyMac"]
+    assert len(cmm) == 1
+    assert cmm[0].user == _uid_to_user(me) + "+"
+    assert {p.pid for p in cmm[0].processes} == {600, 601, 602}
+    sub_users = {c.name.split(" (")[0]: c.user for c in cmm[0].children}
+    assert sub_users.get("com.macpaw.cleanmymac5.agent") == "root"
+    adobe = [g for g in groups if g.name == "Adobe Creative Cloud"]
+    assert len(adobe) == 1 and adobe[0].user == "root"
+
+
+def test_root_helper_prefers_current_user_row(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Two login users run the app: the helper goes to the current user's row;
+    the other user's row stays theirs."""
+    from perf_glance.grouping.process_groups import _uid_to_user, group_processes
+
+    me, other = _uid_env(monkeypatch)
+    processes = [
+        MockProcess(610, 1, "ArqMonitor", "ArqMonitor", 0.0, 10_000_000, "/Applications/Arq.app/x", uid=me),
+        MockProcess(611, 1, "ArqMonitor", "ArqMonitor", 0.0, 10_000_000, "/Applications/Arq.app/x", uid=other),
+        MockProcess(612, 1, "ArqAgent", "ArqAgent", 0.0, 10_000_000, "", uid=0,
+                    exe_path="/Applications/Arq.app/Contents/Resources/ArqAgent.app/Contents/MacOS/ArqAgent"),
+    ]
+    groups = group_processes(processes, RAM, _minimal_config(), None)
+    arq = {g.user: {p.pid for p in g.processes} for g in groups if g.name == "Arq Backup"}
+    assert arq == {_uid_to_user(me) + "+": {610, 612}, _uid_to_user(other): {611}}
+
+
+def test_mixed_system_row_labels(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The non-current-user system row is labelled by who is in it, not by its
+    first process: root (+ service accounts) -> "root"; service accounts only ->
+    "system"; root plus other people's session daemons -> "root+"."""
+    from perf_glance.grouping import process_groups as pg
+
+    me, other = _uid_env(monkeypatch)
+    svc = pg._FIRST_HUMAN_UID - 260  # a service account (macOS _distnote-like / Linux daemon user)
+
+    def label(procs: list) -> str:
+        groups = pg.group_processes(procs, RAM, _minimal_config(), None)
+        users = [g.user for g in groups if g.name == "macOS Services" and g.user != pg._uid_to_user(me)]
+        assert len(users) == 1
+        return users[0]
+
+    def d(pid: int, uid: int) -> MockProcess:
+        return MockProcess(pid, 1, "distnoted", "distnoted", 0.0, 1_000_000, "", uid=uid,
+                           exe_path="/usr/sbin/distnoted")
+
+    assert label([d(700, svc), d(701, 0)]) == "root"
+    assert label([d(700, svc), d(701, svc + 1)]) == "system"
+    assert label([d(700, svc), d(701, 0), d(702, other)]) == "root+"
+    assert label([d(700, 0), d(701, other), d(702, other + 1)]) == "root+"
+    assert label([d(700, 0)]) == "root"

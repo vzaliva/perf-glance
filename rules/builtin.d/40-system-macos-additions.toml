@@ -116,6 +116,10 @@ exe = [
   "xprotectservice",
   "XProtectBridgeService",
   "xprotectbridgeservice",
+  # XProtect.app bundle and its helpers (would otherwise become an "XProtect" app row)
+  "XProtect",
+  "XprotectPluginService",
+  "XProtectUpdateService",
 
   # Application Firewall
   "socketfilterfw",
@@ -303,4 +307,13 @@ exe = [
 
   # Weather (live data service behind WeatherWidget)
   "weatherd",
+]
+
+# ─── File sharing (macOS SMB server helpers; smbd itself is in 30-system) ───
+[[system_category]]
+id = "sys.macos_file_sharing"
+name = "File Services"
+exe = [
+  "rpcsvchost",      # SMB RPC services
+  "digest-service",  # NTLM/Kerberos digest auth for SMB logins
 ]

@@ -98,6 +98,13 @@ class ProcessSection(Static):
         self._sort_by = _SORT_CYCLE[(idx + 1) % len(_SORT_CYCLE)]
         return self._sort_by
 
+    @staticmethod
+    def _filter_by_user(groups: list, user: str) -> list:
+        """Rows of `user`, including "<user>+" rows (the user's app plus its
+        root/system-account helpers)."""
+        mine = (user, user + "+")
+        return [g for g in groups if g.user in mine]
+
     def toggle_user_filter(self, current_user: str) -> bool:
         """Toggle between all processes and current-user-only. Returns True if filter is now active."""
         if self._user_filter is None:
@@ -410,7 +417,7 @@ class ProcessSection(Static):
     ) -> None:
         """Update display from process groups."""
         if self._user_filter is not None:
-            groups = [g for g in groups if g.user == self._user_filter]
+            groups = self._filter_by_user(groups, self._user_filter)
 
         if not groups:
             self._groups = []

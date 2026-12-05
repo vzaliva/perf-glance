@@ -23,7 +23,7 @@ class ProcessInfo:
     cmdline: str
     uid: int = 0
     starttime_ticks: int = 0
-    exe_path: str = ""  # full resolved exe path (populated on macOS; empty on Linux)
+    exe_path: str = ""  # full resolved exe path; "" for kernel threads or when unreadable
 
 
 _VERSION_EXE_RE = re.compile(r"^\d+(\.\d+)+$")

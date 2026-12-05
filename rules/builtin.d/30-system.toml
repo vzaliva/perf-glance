@@ -93,7 +93,11 @@ exe = ["cupsd", "cups-browsed", "cups-lpd", "dbus"]
 [[system_category]]
 id = "sys.file_services"
 name = "File Services"
-exe = ["udisksd", "systemd-udevd", "fusermount3", "boltd"]
+exe = [
+  "udisksd", "systemd-udevd", "fusermount3", "boltd",
+  # SMB server (Samba on Linux; macOS File Sharing)
+  "smbd",
+]
 exe_prefix = ["gvfsd", "gvfs-", "tracker-miner", "tracker-extract", "tracker-xdg-portal", "localsearch", "baloo"]
 
 [[system_category]]

@@ -1,0 +1,2295 @@
+[
+ {
+  "snapshot": "20261204_170510",
+  "processes": [
+   {
+    "pid": 0,
+    "ppid": 0,
+    "name": "kernel_task",
+    "exe": "kernel_task",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905730694,
+    "exe_path": ""
+   },
+   {
+    "pid": 1,
+    "ppid": 0,
+    "name": "launchd",
+    "exe": "launchd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905730710,
+    "exe_path": "/sbin/launchd"
+   },
+   {
+    "pid": 595,
+    "ppid": 1,
+    "name": "logd",
+    "exe": "logd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748075,
+    "exe_path": "/usr/libexec/logd"
+   },
+   {
+    "pid": 635,
+    "ppid": 1,
+    "name": "xprotectd",
+    "exe": "xprotectd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748082,
+    "exe_path": "/usr/libexec/xprotectd"
+   },
+   {
+    "pid": 651,
+    "ppid": 1,
+    "name": "distnoted",
+    "exe": "distnoted",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 241,
+    "starttime_ticks": 178905748082,
+    "exe_path": "/usr/sbin/distnoted"
+   },
+   {
+    "pid": 669,
+    "ppid": 1,
+    "name": "WindowServer",
+    "exe": "WindowServer",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748128,
+    "exe_path": "/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer"
+   },
+   {
+    "pid": 671,
+    "ppid": 1,
+    "name": "cfprefsd",
+    "exe": "cfprefsd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748133,
+    "exe_path": "/usr/sbin/cfprefsd"
+   },
+   {
+    "pid": 9109,
+    "ppid": 1,
+    "name": "codex",
+    "exe": "codex",
+    "cpu_pct": 0.0,
+    "rss_bytes": 31195136,
+    "cmdline": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex app-server daemon pid-update-loop",
+    "uid": 505,
+    "starttime_ticks": 179452571191,
+    "exe_path": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex"
+   },
+   {
+    "pid": 14049,
+    "ppid": 1,
+    "name": "com.adobe.ARMDC.",
+    "exe": "com.adobe.ARMDC.Communicator",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178963787216,
+    "exe_path": "/Library/PrivilegedHelperTools/com.adobe.ARMDC.Communicator"
+   },
+   {
+    "pid": 18807,
+    "ppid": 43509,
+    "name": "opam",
+    "exe": "opam",
+    "cpu_pct": 0.0,
+    "rss_bytes": 156712960,
+    "cmdline": "opam switch create bedrock2-flambda ocaml-variants.4.14.5+options ocaml-option-flambda --yes",
+    "uid": 505,
+    "starttime_ticks": 179643261370,
+    "exe_path": "/opt/homebrew/Cellar/opam/2.6.1/bin/opam"
+   },
+   {
+    "pid": 22214,
+    "ppid": 18807,
+    "name": "gnumake",
+    "exe": "gnumake",
+    "cpu_pct": 0.0,
+    "rss_bytes": 2965504,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/usr/bin/make -j7",
+    "uid": 505,
+    "starttime_ticks": 179643264006,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake"
+   },
+   {
+    "pid": 24535,
+    "ppid": 1,
+    "name": "trustd",
+    "exe": "trustd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 282,
+    "starttime_ticks": 179526959509,
+    "exe_path": "/usr/libexec/trustd"
+   },
+   {
+    "pid": 24812,
+    "ppid": 22214,
+    "name": "gnumake",
+    "exe": "gnumake",
+    "cpu_pct": 0.0,
+    "rss_bytes": 3063808,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/usr/bin/make opt.opt",
+    "uid": 505,
+    "starttime_ticks": 179643264748,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake"
+   },
+   {
+    "pid": 31815,
+    "ppid": 24812,
+    "name": "gnumake",
+    "exe": "gnumake",
+    "cpu_pct": 0.12,
+    "rss_bytes": 4030464,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/usr/bin/make ocamlopt.opt",
+    "uid": 505,
+    "starttime_ticks": 179643270810,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake"
+   },
+   {
+    "pid": 31987,
+    "ppid": 31815,
+    "name": "ocamlrun",
+    "exe": "ocamlrun",
+    "cpu_pct": 0.0,
+    "rss_bytes": 27230208,
+    "cmdline": "./boot/ocamlrun ./ocamlopt -g -nostdlib -I stdlib -I otherlibs/dynlink -strict-sequence -principal -absname -w +a-4-9-40-41-42-44-45-48-66-70 -warn-error +a -bin-annot -safe-string -strict-formats -I utils -I parsing -I typing -I bytecomp -",
+    "uid": 505,
+    "starttime_ticks": 179643271017,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/.opam-switch/build/ocaml-variants.4.14.5+options/boot/ocamlrun"
+   },
+   {
+    "pid": 31993,
+    "ppid": 31815,
+    "name": "ocamlrun",
+    "exe": "ocamlrun",
+    "cpu_pct": 0.0,
+    "rss_bytes": 21856256,
+    "cmdline": "./boot/ocamlrun ./ocamlopt -g -nostdlib -I stdlib -I otherlibs/dynlink -strict-sequence -principal -absname -w +a-4-9-40-41-42-44-45-48-66-70 -warn-error +a -bin-annot -safe-string -strict-formats -I utils -I parsing -I typing -I bytecomp -",
+    "uid": 505,
+    "starttime_ticks": 179643271023,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/.opam-switch/build/ocaml-variants.4.14.5+options/boot/ocamlrun"
+   },
+   {
+    "pid": 32002,
+    "ppid": 31815,
+    "name": "ocamlrun",
+    "exe": "ocamlrun",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15548416,
+    "cmdline": "./boot/ocamlrun ./ocamlopt -g -nostdlib -I stdlib -I otherlibs/dynlink -strict-sequence -principal -absname -w +a-4-9-40-41-42-44-45-48-66-70 -warn-error +a -bin-annot -safe-string -strict-formats -I utils -I parsing -I typing -I bytecomp -",
+    "uid": 505,
+    "starttime_ticks": 179643271034,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/.opam-switch/build/ocaml-variants.4.14.5+options/boot/ocamlrun"
+   },
+   {
+    "pid": 32009,
+    "ppid": 31815,
+    "name": "ocamlrun",
+    "exe": "ocamlrun",
+    "cpu_pct": 0.0,
+    "rss_bytes": 25427968,
+    "cmdline": "./boot/ocamlrun ./ocamlopt -g -nostdlib -I stdlib -I otherlibs/dynlink -strict-sequence -principal -absname -w +a-4-9-40-41-42-44-45-48-66-70 -warn-error +a -bin-annot -safe-string -strict-formats -I utils -I parsing -I typing -I bytecomp -",
+    "uid": 505,
+    "starttime_ticks": 179643271037,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/.opam-switch/build/ocaml-variants.4.14.5+options/boot/ocamlrun"
+   },
+   {
+    "pid": 32012,
+    "ppid": 31815,
+    "name": "ocamlrun",
+    "exe": "ocamlrun",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15433728,
+    "cmdline": "./boot/ocamlrun ./ocamlopt -g -nostdlib -I stdlib -I otherlibs/dynlink -strict-sequence -principal -absname -w +a-4-9-40-41-42-44-45-48-66-70 -warn-error +a -bin-annot -safe-string -strict-formats -I utils -I parsing -I typing -I bytecomp -",
+    "uid": 505,
+    "starttime_ticks": 179643271038,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/.opam-switch/build/ocaml-variants.4.14.5+options/boot/ocamlrun"
+   },
+   {
+    "pid": 32014,
+    "ppid": 31815,
+    "name": "ocamlrun",
+    "exe": "ocamlrun",
+    "cpu_pct": 0.0,
+    "rss_bytes": 14761984,
+    "cmdline": "./boot/ocamlrun ./ocamlopt -g -nostdlib -I stdlib -I otherlibs/dynlink -strict-sequence -principal -absname -w +a-4-9-40-41-42-44-45-48-66-70 -warn-error +a -bin-annot -safe-string -strict-formats -I utils -I parsing -I typing -I bytecomp -",
+    "uid": 505,
+    "starttime_ticks": 179643271040,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/.opam-switch/build/ocaml-variants.4.14.5+options/boot/ocamlrun"
+   },
+   {
+    "pid": 32015,
+    "ppid": 31987,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15007744,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -c -Wno-trigraphs -o asmcomp/linearize.o /var/folders/xx/yy/T/camlasm585533.s",
+    "uid": 505,
+    "starttime_ticks": 179643271041,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 32016,
+    "ppid": 31815,
+    "name": "ocamlrun",
+    "exe": "ocamlrun",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15122432,
+    "cmdline": "./boot/ocamlrun ./ocamlopt -g -nostdlib -I stdlib -I otherlibs/dynlink -strict-sequence -principal -absname -w +a-4-9-40-41-42-44-45-48-66-70 -warn-error +a -bin-annot -safe-string -strict-formats -I utils -I parsing -I typing -I bytecomp -",
+    "uid": 505,
+    "starttime_ticks": 179643271041,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/.opam-switch/build/ocaml-variants.4.14.5+options/boot/ocamlrun"
+   },
+   {
+    "pid": 32017,
+    "ppid": 32002,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15089664,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -c -Wno-trigraphs -o middle_end/flambda/base_types/closure_element.o /var/folders/xx/yy/T/camlasm220fe4.s",
+    "uid": 505,
+    "starttime_ticks": 179643271042,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 35329,
+    "ppid": 1,
+    "name": "XProtect",
+    "exe": "XProtect",
+    "cpu_pct": 0.0,
+    "rss_bytes": 3932160,
+    "cmdline": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect",
+    "uid": 505,
+    "starttime_ticks": 179513203955,
+    "exe_path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect"
+   },
+   {
+    "pid": 43509,
+    "ppid": 9109,
+    "name": "codex",
+    "exe": "codex",
+    "cpu_pct": 0.0,
+    "rss_bytes": 200376320,
+    "cmdline": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex app-server --listen unix:// --analytics-default-enabled --managed-daemon",
+    "uid": 505,
+    "starttime_ticks": 179635392659,
+    "exe_path": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex"
+   },
+   {
+    "pid": 44890,
+    "ppid": 1,
+    "name": "Arq",
+    "exe": "Arq",
+    "cpu_pct": 0.0,
+    "rss_bytes": 67223552,
+    "cmdline": "/Applications/Arq.app/Contents/MacOS/Arq",
+    "uid": 505,
+    "starttime_ticks": 179605785792,
+    "exe_path": "/Applications/Arq.app/Contents/MacOS/Arq"
+   },
+   {
+    "pid": 51562,
+    "ppid": 1,
+    "name": "ArqMonitor",
+    "exe": "ArqMonitor",
+    "cpu_pct": 0.0,
+    "rss_bytes": 26198016,
+    "cmdline": "/Applications/Arq.app/Contents/Resources/ArqMonitor.app/Contents/MacOS/ArqMonitor",
+    "uid": 505,
+    "starttime_ticks": 179502061095,
+    "exe_path": "/Applications/Arq.app/Contents/Resources/ArqMonitor.app/Contents/MacOS/ArqMonitor"
+   },
+   {
+    "pid": 51564,
+    "ppid": 1,
+    "name": "ArqAgent",
+    "exe": "ArqAgent",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179502061117,
+    "exe_path": "/Applications/Arq.app/Contents/Resources/ArqAgent.app/Contents/MacOS/ArqAgent"
+   },
+   {
+    "pid": 55140,
+    "ppid": 1,
+    "name": "com.apple.NRD.Up",
+    "exe": "com.apple.NRD.Up",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179511843545,
+    "exe_path": ""
+   },
+   {
+    "pid": 84195,
+    "ppid": 1,
+    "name": "CleanMyMac_5_FinderSyncExtension",
+    "exe": "CleanMyMac_5_FinderSyncExtension",
+    "cpu_pct": 0.0,
+    "rss_bytes": 28688384,
+    "cmdline": "/Applications/CleanMyMac_5.app/Contents/PlugIns/CleanMyMac_5_FinderSyncExtension.appex/Contents/MacOS/CleanMyMac_5_FinderSyncExtension",
+    "uid": 505,
+    "starttime_ticks": 179614305948,
+    "exe_path": "/Applications/CleanMyMac_5.app/Contents/PlugIns/CleanMyMac_5_FinderSyncExtension.appex/Contents/MacOS/CleanMyMac_5_FinderSyncExtension"
+   },
+   {
+    "pid": 84206,
+    "ppid": 1,
+    "name": "CleanMyMac_5_HealthMonitor",
+    "exe": "CleanMyMac_5_HealthMonitor",
+    "cpu_pct": 0.0,
+    "rss_bytes": 83951616,
+    "cmdline": "/Applications/CleanMyMac_5.app/Contents/Library/LoginItems/CleanMyMac_5_HealthMonitor.app/Contents/MacOS/CleanMyMac_5_HealthMonitor",
+    "uid": 505,
+    "starttime_ticks": 179614306961,
+    "exe_path": "/Applications/CleanMyMac_5.app/Contents/Library/LoginItems/CleanMyMac_5_HealthMonitor.app/Contents/MacOS/CleanMyMac_5_HealthMonitor"
+   },
+   {
+    "pid": 90519,
+    "ppid": 1,
+    "name": "XProtectPluginSe",
+    "exe": "XProtectPluginService",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179532143334,
+    "exe_path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService"
+   },
+   {
+    "pid": 94050,
+    "ppid": 1,
+    "name": "CleanMyMac_5_Men",
+    "exe": "CleanMyMac_5_Men",
+    "cpu_pct": 0.12,
+    "rss_bytes": 49561600,
+    "cmdline": "com.macpaw.CleanMyMac5.Menu",
+    "uid": 505,
+    "starttime_ticks": 179510623487,
+    "exe_path": ""
+   },
+   {
+    "pid": 94692,
+    "ppid": 1,
+    "name": "com.macpaw.Clean",
+    "exe": "com.macpaw.CleanMyMac5.Agent",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179510628231,
+    "exe_path": "/Library/PrivilegedHelperTools/com.macpaw.CleanMyMac5.Agent"
+   }
+  ],
+  "exe_to_app": {
+   "gnumake": "Xcode",
+   "clang": "Xcode",
+   "xprotect": "XProtect",
+   "arq": "Arq",
+   "arqmonitor": "Arq",
+   "arqagent": "Arq",
+   "cleanmymac_5_findersyncextension": "CleanMyMac_5",
+   "cleanmymac_5_healthmonitor": "CleanMyMac_5",
+   "xprotectpluginservice": "XProtect"
+  },
+  "expected": {
+   "9109": [
+    "Codex",
+    "app"
+   ],
+   "43509": [
+    "Codex",
+    "app"
+   ],
+   "14049": [
+    "Adobe Creative Cloud",
+    "app"
+   ],
+   "18807": [
+    "opam",
+    "tool"
+   ],
+   "22214": [
+    "Make",
+    "tool"
+   ],
+   "24812": [
+    "Make",
+    "tool"
+   ],
+   "31815": [
+    "Make",
+    "tool"
+   ],
+   "31987": [
+    "OCaml",
+    "tool"
+   ],
+   "31993": [
+    "OCaml",
+    "tool"
+   ],
+   "32002": [
+    "OCaml",
+    "tool"
+   ],
+   "32009": [
+    "OCaml",
+    "tool"
+   ],
+   "32012": [
+    "OCaml",
+    "tool"
+   ],
+   "32014": [
+    "OCaml",
+    "tool"
+   ],
+   "32016": [
+    "OCaml",
+    "tool"
+   ],
+   "32015": [
+    "Clang",
+    "tool"
+   ],
+   "32017": [
+    "Clang",
+    "tool"
+   ],
+   "44890": [
+    "Arq Backup",
+    "app"
+   ],
+   "51562": [
+    "Arq Backup",
+    "app"
+   ],
+   "51564": [
+    "Arq Backup",
+    "app"
+   ],
+   "84195": [
+    "CleanMyMac",
+    "app"
+   ],
+   "84206": [
+    "CleanMyMac",
+    "app"
+   ],
+   "94050": [
+    "CleanMyMac",
+    "app"
+   ],
+   "94692": [
+    "CleanMyMac",
+    "app"
+   ],
+   "0": [
+    "Kernel",
+    "system"
+   ],
+   "55140": [
+    "Kernel",
+    "system"
+   ],
+   "1": [
+    "macOS Core",
+    "system"
+   ],
+   "595": [
+    "macOS Core",
+    "system"
+   ],
+   "635": [
+    "macOS Security",
+    "system"
+   ],
+   "24535": [
+    "macOS Security",
+    "system"
+   ],
+   "90519": [
+    "macOS Security",
+    "system"
+   ],
+   "651": [
+    "macOS Services",
+    "system"
+   ],
+   "671": [
+    "macOS Services",
+    "system"
+   ],
+   "669": [
+    "Display Server",
+    "system"
+   ],
+   "35329": [
+    "macOS Security",
+    "system"
+   ]
+  }
+ },
+ {
+  "snapshot": "20261204_170600",
+  "processes": [
+   {
+    "pid": 0,
+    "ppid": 0,
+    "name": "kernel_task",
+    "exe": "kernel_task",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905730694,
+    "exe_path": ""
+   },
+   {
+    "pid": 1,
+    "ppid": 0,
+    "name": "launchd",
+    "exe": "launchd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905730710,
+    "exe_path": "/sbin/launchd"
+   },
+   {
+    "pid": 595,
+    "ppid": 1,
+    "name": "logd",
+    "exe": "logd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748075,
+    "exe_path": "/usr/libexec/logd"
+   },
+   {
+    "pid": 635,
+    "ppid": 1,
+    "name": "xprotectd",
+    "exe": "xprotectd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748082,
+    "exe_path": "/usr/libexec/xprotectd"
+   },
+   {
+    "pid": 651,
+    "ppid": 1,
+    "name": "distnoted",
+    "exe": "distnoted",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 241,
+    "starttime_ticks": 178905748082,
+    "exe_path": "/usr/sbin/distnoted"
+   },
+   {
+    "pid": 669,
+    "ppid": 1,
+    "name": "WindowServer",
+    "exe": "WindowServer",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748128,
+    "exe_path": "/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer"
+   },
+   {
+    "pid": 671,
+    "ppid": 1,
+    "name": "cfprefsd",
+    "exe": "cfprefsd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748133,
+    "exe_path": "/usr/sbin/cfprefsd"
+   },
+   {
+    "pid": 9109,
+    "ppid": 1,
+    "name": "codex",
+    "exe": "codex",
+    "cpu_pct": 0.0,
+    "rss_bytes": 31195136,
+    "cmdline": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex app-server daemon pid-update-loop",
+    "uid": 505,
+    "starttime_ticks": 179452571191,
+    "exe_path": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex"
+   },
+   {
+    "pid": 14049,
+    "ppid": 1,
+    "name": "com.adobe.ARMDC.",
+    "exe": "com.adobe.ARMDC.Communicator",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178963787216,
+    "exe_path": "/Library/PrivilegedHelperTools/com.adobe.ARMDC.Communicator"
+   },
+   {
+    "pid": 24535,
+    "ppid": 1,
+    "name": "trustd",
+    "exe": "trustd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 282,
+    "starttime_ticks": 179526959509,
+    "exe_path": "/usr/libexec/trustd"
+   },
+   {
+    "pid": 34410,
+    "ppid": 43509,
+    "name": "opam",
+    "exe": "opam",
+    "cpu_pct": 1.0,
+    "rss_bytes": 158777344,
+    "cmdline": "opam install --switch bedrock2-flambda coq.9.2.0 -y",
+    "uid": 505,
+    "starttime_ticks": 179643274838,
+    "exe_path": "/opt/homebrew/Cellar/opam/2.6.1/bin/opam"
+   },
+   {
+    "pid": 34661,
+    "ppid": 34410,
+    "name": "ocamlrun",
+    "exe": "ocamlrun",
+    "cpu_pct": 0.0,
+    "rss_bytes": 12517376,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlrun /Users/u/.opam/bedrock2-flambda/bin/ocaml boot/bootstrap.ml -j 7",
+    "uid": 505,
+    "starttime_ticks": 179643275589,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlrun"
+   },
+   {
+    "pid": 34671,
+    "ppid": 34661,
+    "name": "ocamlrun",
+    "exe": "ocamlrun",
+    "cpu_pct": 0.57,
+    "rss_bytes": 59228160,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlrun /Users/u/.opam/bedrock2-flambda/bin/ocaml unix.cma /var/folders/xx/yy/T/.dunebootb1f650main -j 7",
+    "uid": 505,
+    "starttime_ticks": 179643275596,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlrun"
+   },
+   {
+    "pid": 35300,
+    "ppid": 34671,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 0.0,
+    "rss_bytes": 9846784,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -c -g -I +threads ev.c",
+    "uid": 505,
+    "starttime_ticks": 179643276001,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 35302,
+    "ppid": 35300,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15155200,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Werror=unguarded-availability-new -O2 -fno-strict-aliasing -fwrapv -pthread -D_FILE_OFFSET_BITS=64 -c -g -I/Users/u/.opam/bedrock2-flambda/lib/oca",
+    "uid": 505,
+    "starttime_ticks": 179643276002,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 35311,
+    "ppid": 35302,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 61390848,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -cc1 -triple arm64-apple-macosx26.0.0 -O2 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-",
+    "uid": 505,
+    "starttime_ticks": 179643276006,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 35317,
+    "ppid": 34671,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 0.0,
+    "rss_bytes": 9846784,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -c -g -I +threads fsevents_stubs.c",
+    "uid": 505,
+    "starttime_ticks": 179643276011,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 35318,
+    "ppid": 35317,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15122432,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Werror=unguarded-availability-new -O2 -fno-strict-aliasing -fwrapv -pthread -D_FILE_OFFSET_BITS=64 -c -g -I/Users/u/.opam/bedrock2-flambda/lib/oca",
+    "uid": 505,
+    "starttime_ticks": 179643276012,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 35329,
+    "ppid": 1,
+    "name": "XProtect",
+    "exe": "XProtect",
+    "cpu_pct": 0.0,
+    "rss_bytes": 3899392,
+    "cmdline": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect",
+    "uid": 505,
+    "starttime_ticks": 179513203955,
+    "exe_path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect"
+   },
+   {
+    "pid": 35331,
+    "ppid": 34671,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 0.0,
+    "rss_bytes": 9830400,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -c -g -I +threads blake3_neon.c",
+    "uid": 505,
+    "starttime_ticks": 179643276025,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 35332,
+    "ppid": 35331,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15122432,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Werror=unguarded-availability-new -O2 -fno-strict-aliasing -fwrapv -pthread -D_FILE_OFFSET_BITS=64 -c -g -I/Users/u/.opam/bedrock2-flambda/lib/oca",
+    "uid": 505,
+    "starttime_ticks": 179643276025,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 35335,
+    "ppid": 35332,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 64307200,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -cc1 -triple arm64-apple-macosx26.0.0 -O2 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-",
+    "uid": 505,
+    "starttime_ticks": 179643276028,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 35337,
+    "ppid": 34671,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 0.0,
+    "rss_bytes": 28803072,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -c -g -no-alias-deps -w -49-23-53 -alert -unstable -I +threads cmdliner_info.ml",
+    "uid": 505,
+    "starttime_ticks": 179643276030,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 35338,
+    "ppid": 34671,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 0.0,
+    "rss_bytes": 9830400,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -c -g -I +threads blake3.c",
+    "uid": 505,
+    "starttime_ticks": 179643276032,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 35339,
+    "ppid": 35338,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15122432,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Werror=unguarded-availability-new -O2 -fno-strict-aliasing -fwrapv -pthread -D_FILE_OFFSET_BITS=64 -c -g -I/Users/u/.opam/bedrock2-flambda/lib/oca",
+    "uid": 505,
+    "starttime_ticks": 179643276033,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 35340,
+    "ppid": 35339,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 48496640,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -cc1 -triple arm64-apple-macosx26.0.0 -O2 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-",
+    "uid": 505,
+    "starttime_ticks": 179643276036,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 35344,
+    "ppid": 35337,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15056896,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -c -Wno-trigraphs -o cmdliner_info.o /var/folders/xx/yy/T/camlasme0d0bd.s",
+    "uid": 505,
+    "starttime_ticks": 179643276044,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 35345,
+    "ppid": 34671,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 0.0,
+    "rss_bytes": 9863168,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -c -g -I +threads sha512_stubs.c",
+    "uid": 505,
+    "starttime_ticks": 179643276045,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 35346,
+    "ppid": 35345,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15138816,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Werror=unguarded-availability-new -O2 -fno-strict-aliasing -fwrapv -pthread -D_FILE_OFFSET_BITS=64 -c -g -I/Users/u/.opam/bedrock2-flambda/lib/oca",
+    "uid": 505,
+    "starttime_ticks": 179643276046,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 35347,
+    "ppid": 34671,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 0.0,
+    "rss_bytes": 9830400,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -c -g -I +threads sha256_stubs.c",
+    "uid": 505,
+    "starttime_ticks": 179643276047,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 35348,
+    "ppid": 35347,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15073280,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Werror=unguarded-availability-new -O2 -fno-strict-aliasing -fwrapv -pthread -D_FILE_OFFSET_BITS=64 -c -g -I/Users/u/.opam/bedrock2-flambda/lib/oca",
+    "uid": 505,
+    "starttime_ticks": 179643276047,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 35349,
+    "ppid": 35346,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 32948224,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -cc1 -triple arm64-apple-macosx26.0.0 -O2 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-",
+    "uid": 505,
+    "starttime_ticks": 179643276049,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 43509,
+    "ppid": 9109,
+    "name": "codex",
+    "exe": "codex",
+    "cpu_pct": 0.91,
+    "rss_bytes": 193839104,
+    "cmdline": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex app-server --listen unix:// --analytics-default-enabled --managed-daemon",
+    "uid": 505,
+    "starttime_ticks": 179635392659,
+    "exe_path": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex"
+   },
+   {
+    "pid": 44890,
+    "ppid": 1,
+    "name": "Arq",
+    "exe": "Arq",
+    "cpu_pct": 0.0,
+    "rss_bytes": 58114048,
+    "cmdline": "/Applications/Arq.app/Contents/MacOS/Arq",
+    "uid": 505,
+    "starttime_ticks": 179605785792,
+    "exe_path": "/Applications/Arq.app/Contents/MacOS/Arq"
+   },
+   {
+    "pid": 51562,
+    "ppid": 1,
+    "name": "ArqMonitor",
+    "exe": "ArqMonitor",
+    "cpu_pct": 0.0,
+    "rss_bytes": 26132480,
+    "cmdline": "/Applications/Arq.app/Contents/Resources/ArqMonitor.app/Contents/MacOS/ArqMonitor",
+    "uid": 505,
+    "starttime_ticks": 179502061095,
+    "exe_path": "/Applications/Arq.app/Contents/Resources/ArqMonitor.app/Contents/MacOS/ArqMonitor"
+   },
+   {
+    "pid": 51564,
+    "ppid": 1,
+    "name": "ArqAgent",
+    "exe": "ArqAgent",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179502061117,
+    "exe_path": "/Applications/Arq.app/Contents/Resources/ArqAgent.app/Contents/MacOS/ArqAgent"
+   },
+   {
+    "pid": 55140,
+    "ppid": 1,
+    "name": "com.apple.NRD.Up",
+    "exe": "com.apple.NRD.Up",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179511843545,
+    "exe_path": ""
+   },
+   {
+    "pid": 84195,
+    "ppid": 1,
+    "name": "CleanMyMac_5_FinderSyncExtension",
+    "exe": "CleanMyMac_5_FinderSyncExtension",
+    "cpu_pct": 0.0,
+    "rss_bytes": 28000256,
+    "cmdline": "/Applications/CleanMyMac_5.app/Contents/PlugIns/CleanMyMac_5_FinderSyncExtension.appex/Contents/MacOS/CleanMyMac_5_FinderSyncExtension",
+    "uid": 505,
+    "starttime_ticks": 179614305948,
+    "exe_path": "/Applications/CleanMyMac_5.app/Contents/PlugIns/CleanMyMac_5_FinderSyncExtension.appex/Contents/MacOS/CleanMyMac_5_FinderSyncExtension"
+   },
+   {
+    "pid": 84206,
+    "ppid": 1,
+    "name": "CleanMyMac_5_HealthMonitor",
+    "exe": "CleanMyMac_5_HealthMonitor",
+    "cpu_pct": 0.0,
+    "rss_bytes": 81920000,
+    "cmdline": "/Applications/CleanMyMac_5.app/Contents/Library/LoginItems/CleanMyMac_5_HealthMonitor.app/Contents/MacOS/CleanMyMac_5_HealthMonitor",
+    "uid": 505,
+    "starttime_ticks": 179614306961,
+    "exe_path": "/Applications/CleanMyMac_5.app/Contents/Library/LoginItems/CleanMyMac_5_HealthMonitor.app/Contents/MacOS/CleanMyMac_5_HealthMonitor"
+   },
+   {
+    "pid": 90519,
+    "ppid": 1,
+    "name": "XProtectPluginSe",
+    "exe": "XProtectPluginService",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179532143334,
+    "exe_path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService"
+   },
+   {
+    "pid": 94050,
+    "ppid": 1,
+    "name": "CleanMyMac_5_Men",
+    "exe": "CleanMyMac_5_Men",
+    "cpu_pct": 0.11,
+    "rss_bytes": 49479680,
+    "cmdline": "com.macpaw.CleanMyMac5.Menu",
+    "uid": 505,
+    "starttime_ticks": 179510623487,
+    "exe_path": ""
+   },
+   {
+    "pid": 94692,
+    "ppid": 1,
+    "name": "com.macpaw.Clean",
+    "exe": "com.macpaw.CleanMyMac5.Agent",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179510628231,
+    "exe_path": "/Library/PrivilegedHelperTools/com.macpaw.CleanMyMac5.Agent"
+   }
+  ],
+  "exe_to_app": {
+   "clang": "Xcode",
+   "xprotect": "XProtect",
+   "arq": "Arq",
+   "arqmonitor": "Arq",
+   "arqagent": "Arq",
+   "cleanmymac_5_findersyncextension": "CleanMyMac_5",
+   "cleanmymac_5_healthmonitor": "CleanMyMac_5",
+   "xprotectpluginservice": "XProtect"
+  },
+  "expected": {
+   "9109": [
+    "Codex",
+    "app"
+   ],
+   "43509": [
+    "Codex",
+    "app"
+   ],
+   "14049": [
+    "Adobe Creative Cloud",
+    "app"
+   ],
+   "34410": [
+    "opam",
+    "tool"
+   ],
+   "34661": [
+    "OCaml",
+    "tool"
+   ],
+   "34671": [
+    "OCaml",
+    "tool"
+   ],
+   "35300": [
+    "OCaml",
+    "tool"
+   ],
+   "35317": [
+    "OCaml",
+    "tool"
+   ],
+   "35331": [
+    "OCaml",
+    "tool"
+   ],
+   "35337": [
+    "OCaml",
+    "tool"
+   ],
+   "35338": [
+    "OCaml",
+    "tool"
+   ],
+   "35345": [
+    "OCaml",
+    "tool"
+   ],
+   "35347": [
+    "OCaml",
+    "tool"
+   ],
+   "35302": [
+    "Clang",
+    "tool"
+   ],
+   "35311": [
+    "Clang",
+    "tool"
+   ],
+   "35318": [
+    "Clang",
+    "tool"
+   ],
+   "35332": [
+    "Clang",
+    "tool"
+   ],
+   "35335": [
+    "Clang",
+    "tool"
+   ],
+   "35339": [
+    "Clang",
+    "tool"
+   ],
+   "35340": [
+    "Clang",
+    "tool"
+   ],
+   "35344": [
+    "Clang",
+    "tool"
+   ],
+   "35346": [
+    "Clang",
+    "tool"
+   ],
+   "35348": [
+    "Clang",
+    "tool"
+   ],
+   "35349": [
+    "Clang",
+    "tool"
+   ],
+   "44890": [
+    "Arq Backup",
+    "app"
+   ],
+   "51562": [
+    "Arq Backup",
+    "app"
+   ],
+   "51564": [
+    "Arq Backup",
+    "app"
+   ],
+   "84195": [
+    "CleanMyMac",
+    "app"
+   ],
+   "84206": [
+    "CleanMyMac",
+    "app"
+   ],
+   "94050": [
+    "CleanMyMac",
+    "app"
+   ],
+   "94692": [
+    "CleanMyMac",
+    "app"
+   ],
+   "0": [
+    "Kernel",
+    "system"
+   ],
+   "55140": [
+    "Kernel",
+    "system"
+   ],
+   "1": [
+    "macOS Core",
+    "system"
+   ],
+   "595": [
+    "macOS Core",
+    "system"
+   ],
+   "635": [
+    "macOS Security",
+    "system"
+   ],
+   "24535": [
+    "macOS Security",
+    "system"
+   ],
+   "90519": [
+    "macOS Security",
+    "system"
+   ],
+   "651": [
+    "macOS Services",
+    "system"
+   ],
+   "671": [
+    "macOS Services",
+    "system"
+   ],
+   "669": [
+    "Display Server",
+    "system"
+   ],
+   "35329": [
+    "macOS Security",
+    "system"
+   ]
+  }
+ },
+ {
+  "snapshot": "20261204_170950",
+  "processes": [
+   {
+    "pid": 0,
+    "ppid": 0,
+    "name": "kernel_task",
+    "exe": "kernel_task",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905730694,
+    "exe_path": ""
+   },
+   {
+    "pid": 1,
+    "ppid": 0,
+    "name": "launchd",
+    "exe": "launchd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905730710,
+    "exe_path": "/sbin/launchd"
+   },
+   {
+    "pid": 595,
+    "ppid": 1,
+    "name": "logd",
+    "exe": "logd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748075,
+    "exe_path": "/usr/libexec/logd"
+   },
+   {
+    "pid": 635,
+    "ppid": 1,
+    "name": "xprotectd",
+    "exe": "xprotectd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748082,
+    "exe_path": "/usr/libexec/xprotectd"
+   },
+   {
+    "pid": 651,
+    "ppid": 1,
+    "name": "distnoted",
+    "exe": "distnoted",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 241,
+    "starttime_ticks": 178905748082,
+    "exe_path": "/usr/sbin/distnoted"
+   },
+   {
+    "pid": 669,
+    "ppid": 1,
+    "name": "WindowServer",
+    "exe": "WindowServer",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748128,
+    "exe_path": "/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer"
+   },
+   {
+    "pid": 671,
+    "ppid": 1,
+    "name": "cfprefsd",
+    "exe": "cfprefsd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748133,
+    "exe_path": "/usr/sbin/cfprefsd"
+   },
+   {
+    "pid": 9109,
+    "ppid": 1,
+    "name": "codex",
+    "exe": "codex",
+    "cpu_pct": 0.0,
+    "rss_bytes": 31195136,
+    "cmdline": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex app-server daemon pid-update-loop",
+    "uid": 505,
+    "starttime_ticks": 179452571191,
+    "exe_path": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex"
+   },
+   {
+    "pid": 14049,
+    "ppid": 1,
+    "name": "com.adobe.ARMDC.",
+    "exe": "com.adobe.ARMDC.Communicator",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178963787216,
+    "exe_path": "/Library/PrivilegedHelperTools/com.adobe.ARMDC.Communicator"
+   },
+   {
+    "pid": 24535,
+    "ppid": 1,
+    "name": "trustd",
+    "exe": "trustd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 282,
+    "starttime_ticks": 179526959509,
+    "exe_path": "/usr/libexec/trustd"
+   },
+   {
+    "pid": 34410,
+    "ppid": 43509,
+    "name": "opam",
+    "exe": "opam",
+    "cpu_pct": 0.0,
+    "rss_bytes": 161202176,
+    "cmdline": "opam install --switch bedrock2-flambda coq.9.2.0 -y",
+    "uid": 505,
+    "starttime_ticks": 179643274838,
+    "exe_path": "/opt/homebrew/Cellar/opam/2.6.1/bin/opam"
+   },
+   {
+    "pid": 35329,
+    "ppid": 1,
+    "name": "XProtect",
+    "exe": "XProtect",
+    "cpu_pct": 0.0,
+    "rss_bytes": 3899392,
+    "cmdline": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect",
+    "uid": 505,
+    "starttime_ticks": 179513203955,
+    "exe_path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect"
+   },
+   {
+    "pid": 40251,
+    "ppid": 34410,
+    "name": "dune",
+    "exe": "dune",
+    "cpu_pct": 0.57,
+    "rss_bytes": 197230592,
+    "cmdline": "dune build -p rocq-runtime -j 7 --promote-install-files=false @install",
+    "uid": 505,
+    "starttime_ticks": 179643279740,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/dune"
+   },
+   {
+    "pid": 43509,
+    "ppid": 9109,
+    "name": "codex",
+    "exe": "codex",
+    "cpu_pct": 0.11,
+    "rss_bytes": 192086016,
+    "cmdline": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex app-server --listen unix:// --analytics-default-enabled --managed-daemon",
+    "uid": 505,
+    "starttime_ticks": 179635392659,
+    "exe_path": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex"
+   },
+   {
+    "pid": 44890,
+    "ppid": 1,
+    "name": "Arq",
+    "exe": "Arq",
+    "cpu_pct": 0.0,
+    "rss_bytes": 52379648,
+    "cmdline": "/Applications/Arq.app/Contents/MacOS/Arq",
+    "uid": 505,
+    "starttime_ticks": 179605785792,
+    "exe_path": "/Applications/Arq.app/Contents/MacOS/Arq"
+   },
+   {
+    "pid": 46582,
+    "ppid": 40251,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 1.0,
+    "rss_bytes": 290258944,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -w -40 -g -O3 -unbox-closures -I plugins/micromega/.zify_plugin.objs/byte -I plugins/micromega/.zify_plugin.objs/native -I /Users/u/.opam/bedrock2-flambda/lib/findlib -I /Users/u/.opam/bedroc",
+    "uid": 505,
+    "starttime_ticks": 179643298876,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 46607,
+    "ppid": 40251,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 1.0,
+    "rss_bytes": 294404096,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -w -40 -g -O3 -unbox-closures -I plugins/ssrmatching/.ssrmatching_plugin.objs/byte -I plugins/ssrmatching/.ssrmatching_plugin.objs/native -I /Users/u/.opam/bedrock2-flambda/lib/findlib -I /Us",
+    "uid": 505,
+    "starttime_ticks": 179643298934,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 46648,
+    "ppid": 40251,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 0.0,
+    "rss_bytes": 29097984,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -w -40 -g -O3 -unbox-closures -shared -linkall -I plugins/ltac -o plugins/ltac/ltac_plugin.cmxs plugins/ltac/ltac_plugin.cmxa",
+    "uid": 505,
+    "starttime_ticks": 179643299005,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 46653,
+    "ppid": 40251,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 0.0,
+    "rss_bytes": 67567616,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -w -40 -open Micromega_core_plugin -g -O3 -unbox-closures -I plugins/micromega/.micromega_plugin.objs/byte -I plugins/micromega/.micromega_plugin.objs/native -I /Users/u/.opam/bedrock2-flambd",
+    "uid": 505,
+    "starttime_ticks": 179643299009,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 46660,
+    "ppid": 40251,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 0.0,
+    "rss_bytes": 155107328,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -w -40 -g -O3 -unbox-closures -I plugins/ltac2_ltac1/.ltac2_ltac1_plugin.objs/byte -I plugins/ltac2_ltac1/.ltac2_ltac1_plugin.objs/native -I /Users/u/.opam/bedrock2-flambda/lib/findlib -I /Us",
+    "uid": 505,
+    "starttime_ticks": 179643299018,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 46672,
+    "ppid": 46648,
+    "name": "clang",
+    "exe": "clang",
+    "cpu_pct": 0.0,
+    "rss_bytes": 15089664,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -c -Wno-trigraphs -o plugins/ltac/ltac_plugin.cmxs.startup.o /var/folders/xx/yy/T/build_15ace6_dune/camlstartup4b712a.s",
+    "uid": 505,
+    "starttime_ticks": 179643299065,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+   },
+   {
+    "pid": 46675,
+    "ppid": 40251,
+    "name": "ocamlopt.opt",
+    "exe": "ocamlopt.opt",
+    "cpu_pct": 0.0,
+    "rss_bytes": 28721152,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt -w -40 -g -O3 -unbox-closures -I plugins/ring/.ring_plugin.objs/byte -I plugins/ring/.ring_plugin.objs/native -I /Users/u/.opam/bedrock2-flambda/lib/findlib -I /Users/u/.opam/bedrock2-flambda",
+    "uid": 505,
+    "starttime_ticks": 179643299068,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/bin/ocamlopt.opt"
+   },
+   {
+    "pid": 51562,
+    "ppid": 1,
+    "name": "ArqMonitor",
+    "exe": "ArqMonitor",
+    "cpu_pct": 0.0,
+    "rss_bytes": 23560192,
+    "cmdline": "/Applications/Arq.app/Contents/Resources/ArqMonitor.app/Contents/MacOS/ArqMonitor",
+    "uid": 505,
+    "starttime_ticks": 179502061095,
+    "exe_path": "/Applications/Arq.app/Contents/Resources/ArqMonitor.app/Contents/MacOS/ArqMonitor"
+   },
+   {
+    "pid": 51564,
+    "ppid": 1,
+    "name": "ArqAgent",
+    "exe": "ArqAgent",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179502061117,
+    "exe_path": "/Applications/Arq.app/Contents/Resources/ArqAgent.app/Contents/MacOS/ArqAgent"
+   },
+   {
+    "pid": 55140,
+    "ppid": 1,
+    "name": "com.apple.NRD.Up",
+    "exe": "com.apple.NRD.Up",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179511843545,
+    "exe_path": ""
+   },
+   {
+    "pid": 84195,
+    "ppid": 1,
+    "name": "CleanMyMac_5_FinderSyncExtension",
+    "exe": "CleanMyMac_5_FinderSyncExtension",
+    "cpu_pct": 0.0,
+    "rss_bytes": 27410432,
+    "cmdline": "/Applications/CleanMyMac_5.app/Contents/PlugIns/CleanMyMac_5_FinderSyncExtension.appex/Contents/MacOS/CleanMyMac_5_FinderSyncExtension",
+    "uid": 505,
+    "starttime_ticks": 179614305948,
+    "exe_path": "/Applications/CleanMyMac_5.app/Contents/PlugIns/CleanMyMac_5_FinderSyncExtension.appex/Contents/MacOS/CleanMyMac_5_FinderSyncExtension"
+   },
+   {
+    "pid": 84206,
+    "ppid": 1,
+    "name": "CleanMyMac_5_HealthMonitor",
+    "exe": "CleanMyMac_5_HealthMonitor",
+    "cpu_pct": 0.0,
+    "rss_bytes": 81543168,
+    "cmdline": "/Applications/CleanMyMac_5.app/Contents/Library/LoginItems/CleanMyMac_5_HealthMonitor.app/Contents/MacOS/CleanMyMac_5_HealthMonitor",
+    "uid": 505,
+    "starttime_ticks": 179614306961,
+    "exe_path": "/Applications/CleanMyMac_5.app/Contents/Library/LoginItems/CleanMyMac_5_HealthMonitor.app/Contents/MacOS/CleanMyMac_5_HealthMonitor"
+   },
+   {
+    "pid": 90519,
+    "ppid": 1,
+    "name": "XProtectPluginSe",
+    "exe": "XProtectPluginService",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179532143334,
+    "exe_path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService"
+   },
+   {
+    "pid": 94050,
+    "ppid": 1,
+    "name": "CleanMyMac_5_Men",
+    "exe": "CleanMyMac_5_Men",
+    "cpu_pct": 0.11,
+    "rss_bytes": 40091648,
+    "cmdline": "com.macpaw.CleanMyMac5.Menu",
+    "uid": 505,
+    "starttime_ticks": 179510623487,
+    "exe_path": ""
+   },
+   {
+    "pid": 94692,
+    "ppid": 1,
+    "name": "com.macpaw.Clean",
+    "exe": "com.macpaw.CleanMyMac5.Agent",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179510628231,
+    "exe_path": "/Library/PrivilegedHelperTools/com.macpaw.CleanMyMac5.Agent"
+   }
+  ],
+  "exe_to_app": {
+   "xprotect": "XProtect",
+   "arq": "Arq",
+   "clang": "Xcode",
+   "arqmonitor": "Arq",
+   "arqagent": "Arq",
+   "cleanmymac_5_findersyncextension": "CleanMyMac_5",
+   "cleanmymac_5_healthmonitor": "CleanMyMac_5",
+   "xprotectpluginservice": "XProtect"
+  },
+  "expected": {
+   "9109": [
+    "Codex",
+    "app"
+   ],
+   "43509": [
+    "Codex",
+    "app"
+   ],
+   "14049": [
+    "Adobe Creative Cloud",
+    "app"
+   ],
+   "34410": [
+    "opam",
+    "tool"
+   ],
+   "40251": [
+    "Dune",
+    "tool"
+   ],
+   "44890": [
+    "Arq Backup",
+    "app"
+   ],
+   "51562": [
+    "Arq Backup",
+    "app"
+   ],
+   "46582": [
+    "OCaml",
+    "tool"
+   ],
+   "46607": [
+    "OCaml",
+    "tool"
+   ],
+   "46648": [
+    "OCaml",
+    "tool"
+   ],
+   "46653": [
+    "OCaml",
+    "tool"
+   ],
+   "46660": [
+    "OCaml",
+    "tool"
+   ],
+   "46675": [
+    "OCaml",
+    "tool"
+   ],
+   "46672": [
+    "Clang",
+    "tool"
+   ],
+   "51564": [
+    "Arq Backup",
+    "app"
+   ],
+   "84195": [
+    "CleanMyMac",
+    "app"
+   ],
+   "84206": [
+    "CleanMyMac",
+    "app"
+   ],
+   "94050": [
+    "CleanMyMac",
+    "app"
+   ],
+   "94692": [
+    "CleanMyMac",
+    "app"
+   ],
+   "0": [
+    "Kernel",
+    "system"
+   ],
+   "55140": [
+    "Kernel",
+    "system"
+   ],
+   "1": [
+    "macOS Core",
+    "system"
+   ],
+   "595": [
+    "macOS Core",
+    "system"
+   ],
+   "635": [
+    "macOS Security",
+    "system"
+   ],
+   "24535": [
+    "macOS Security",
+    "system"
+   ],
+   "90519": [
+    "macOS Security",
+    "system"
+   ],
+   "651": [
+    "macOS Services",
+    "system"
+   ],
+   "671": [
+    "macOS Services",
+    "system"
+   ],
+   "669": [
+    "Display Server",
+    "system"
+   ],
+   "35329": [
+    "macOS Security",
+    "system"
+   ]
+  }
+ },
+ {
+  "snapshot": "20261204_171400",
+  "processes": [
+   {
+    "pid": 0,
+    "ppid": 0,
+    "name": "kernel_task",
+    "exe": "kernel_task",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905730694,
+    "exe_path": ""
+   },
+   {
+    "pid": 1,
+    "ppid": 0,
+    "name": "launchd",
+    "exe": "launchd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905730710,
+    "exe_path": "/sbin/launchd"
+   },
+   {
+    "pid": 595,
+    "ppid": 1,
+    "name": "logd",
+    "exe": "logd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748075,
+    "exe_path": "/usr/libexec/logd"
+   },
+   {
+    "pid": 635,
+    "ppid": 1,
+    "name": "xprotectd",
+    "exe": "xprotectd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748082,
+    "exe_path": "/usr/libexec/xprotectd"
+   },
+   {
+    "pid": 651,
+    "ppid": 1,
+    "name": "distnoted",
+    "exe": "distnoted",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 241,
+    "starttime_ticks": 178905748082,
+    "exe_path": "/usr/sbin/distnoted"
+   },
+   {
+    "pid": 669,
+    "ppid": 1,
+    "name": "WindowServer",
+    "exe": "WindowServer",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748128,
+    "exe_path": "/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer"
+   },
+   {
+    "pid": 671,
+    "ppid": 1,
+    "name": "cfprefsd",
+    "exe": "cfprefsd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178905748133,
+    "exe_path": "/usr/sbin/cfprefsd"
+   },
+   {
+    "pid": 9109,
+    "ppid": 1,
+    "name": "codex",
+    "exe": "codex",
+    "cpu_pct": 0.0,
+    "rss_bytes": 30277632,
+    "cmdline": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex app-server daemon pid-update-loop",
+    "uid": 505,
+    "starttime_ticks": 179452571191,
+    "exe_path": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex"
+   },
+   {
+    "pid": 14049,
+    "ppid": 1,
+    "name": "com.adobe.ARMDC.",
+    "exe": "com.adobe.ARMDC.Communicator",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 178963787216,
+    "exe_path": "/Library/PrivilegedHelperTools/com.adobe.ARMDC.Communicator"
+   },
+   {
+    "pid": 24535,
+    "ppid": 1,
+    "name": "trustd",
+    "exe": "trustd",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 282,
+    "starttime_ticks": 179526959509,
+    "exe_path": "/usr/libexec/trustd"
+   },
+   {
+    "pid": 35329,
+    "ppid": 1,
+    "name": "XProtect",
+    "exe": "XProtect",
+    "cpu_pct": 0.0,
+    "rss_bytes": 2244608,
+    "cmdline": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect",
+    "uid": 505,
+    "starttime_ticks": 179513203955,
+    "exe_path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect"
+   },
+   {
+    "pid": 43509,
+    "ppid": 9109,
+    "name": "codex",
+    "exe": "codex",
+    "cpu_pct": 0.0,
+    "rss_bytes": 159154176,
+    "cmdline": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex app-server --listen unix:// --analytics-default-enabled --managed-daemon",
+    "uid": 505,
+    "starttime_ticks": 179635392659,
+    "exe_path": "/Users/u/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/bin/codex"
+   },
+   {
+    "pid": 44890,
+    "ppid": 1,
+    "name": "Arq",
+    "exe": "Arq",
+    "cpu_pct": 0.0,
+    "rss_bytes": 45645824,
+    "cmdline": "/Applications/Arq.app/Contents/MacOS/Arq",
+    "uid": 505,
+    "starttime_ticks": 179605785792,
+    "exe_path": "/Applications/Arq.app/Contents/MacOS/Arq"
+   },
+   {
+    "pid": 51562,
+    "ppid": 1,
+    "name": "ArqMonitor",
+    "exe": "ArqMonitor",
+    "cpu_pct": 0.0,
+    "rss_bytes": 19283968,
+    "cmdline": "/Applications/Arq.app/Contents/Resources/ArqMonitor.app/Contents/MacOS/ArqMonitor",
+    "uid": 505,
+    "starttime_ticks": 179502061095,
+    "exe_path": "/Applications/Arq.app/Contents/Resources/ArqMonitor.app/Contents/MacOS/ArqMonitor"
+   },
+   {
+    "pid": 51564,
+    "ppid": 1,
+    "name": "ArqAgent",
+    "exe": "ArqAgent",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179502061117,
+    "exe_path": "/Applications/Arq.app/Contents/Resources/ArqAgent.app/Contents/MacOS/ArqAgent"
+   },
+   {
+    "pid": 55140,
+    "ppid": 1,
+    "name": "com.apple.NRD.Up",
+    "exe": "com.apple.NRD.Up",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179511843545,
+    "exe_path": ""
+   },
+   {
+    "pid": 65938,
+    "ppid": 43509,
+    "name": "bash",
+    "exe": "bash",
+    "cpu_pct": 0.0,
+    "rss_bytes": 1196032,
+    "cmdline": "/bin/bash -lc opam exec --switch=bedrock2-flambda -- make -j4 compiler_ex > /private/tmp/bedrock2-compiler-build.log 2>&1",
+    "uid": 505,
+    "starttime_ticks": 179643313140,
+    "exe_path": "/bin/bash"
+   },
+   {
+    "pid": 65962,
+    "ppid": 65938,
+    "name": "gnumake",
+    "exe": "gnumake",
+    "cpu_pct": 0.0,
+    "rss_bytes": 770048,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/usr/bin/make -j4 compiler_ex",
+    "uid": 505,
+    "starttime_ticks": 179643313149,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake"
+   },
+   {
+    "pid": 67766,
+    "ppid": 65962,
+    "name": "gnumake",
+    "exe": "gnumake",
+    "cpu_pct": 0.0,
+    "rss_bytes": 770048,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/usr/bin/make -C /Users/u/src/bedrock2/rupicola/bedrock2/deps/riscv-coq all",
+    "uid": 505,
+    "starttime_ticks": 179643314707,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake"
+   },
+   {
+    "pid": 67810,
+    "ppid": 67766,
+    "name": "gnumake",
+    "exe": "gnumake",
+    "cpu_pct": 0.0,
+    "rss_bytes": 655360,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/usr/bin/make -f Makefile.coq.all",
+    "uid": 505,
+    "starttime_ticks": 179643314712,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake"
+   },
+   {
+    "pid": 67878,
+    "ppid": 67810,
+    "name": "gnumake",
+    "exe": "gnumake",
+    "cpu_pct": 0.0,
+    "rss_bytes": 2506752,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/usr/bin/make --no-print-directory -f Makefile.coq.all real-all",
+    "uid": 505,
+    "starttime_ticks": 179643314773,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake"
+   },
+   {
+    "pid": 70510,
+    "ppid": 65962,
+    "name": "gnumake",
+    "exe": "gnumake",
+    "cpu_pct": 0.0,
+    "rss_bytes": 1998848,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/usr/bin/make -C /Users/u/src/bedrock2/rupicola/bedrock2/bedrock2",
+    "uid": 505,
+    "starttime_ticks": 179643320724,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake"
+   },
+   {
+    "pid": 70655,
+    "ppid": 70510,
+    "name": "gnumake",
+    "exe": "gnumake",
+    "cpu_pct": 0.0,
+    "rss_bytes": 884736,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/usr/bin/make --no-print-directory -f Makefile.coq.ex",
+    "uid": 505,
+    "starttime_ticks": 179643320989,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake"
+   },
+   {
+    "pid": 70689,
+    "ppid": 70655,
+    "name": "gnumake",
+    "exe": "gnumake",
+    "cpu_pct": 0.0,
+    "rss_bytes": 3719168,
+    "cmdline": "/Applications/Xcode.app/Contents/Developer/usr/bin/make --no-print-directory -f Makefile.coq.ex real-all",
+    "uid": 505,
+    "starttime_ticks": 179643321065,
+    "exe_path": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake"
+   },
+   {
+    "pid": 71085,
+    "ppid": 70689,
+    "name": "rocqworker",
+    "exe": "rocqworker",
+    "cpu_pct": 1.0,
+    "rss_bytes": 695173120,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/lib/coq/../rocq-runtime/../rocq-runtime/rocqworker --kind=compile -q -w -deprecated-native-compiler-option -native-compiler ondemand -Q src/bedrock2 bedrock2 -Q src/bedrock2Examples bedrock2Examples -Q /Users",
+    "uid": 505,
+    "starttime_ticks": 179643323094,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/lib/rocq-runtime/rocqworker"
+   },
+   {
+    "pid": 71215,
+    "ppid": 67878,
+    "name": "rocqworker",
+    "exe": "rocqworker",
+    "cpu_pct": 1.0,
+    "rss_bytes": 509624320,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/lib/coq/../rocq-runtime/../rocq-runtime/rocqworker --kind=compile -q -w -deprecated-native-compiler-option -native-compiler no -Q /Users/u/src/bedrock2/rupicola/bedrock2/deps/coqutil/src/coqutil coqutil -R /U",
+    "uid": 505,
+    "starttime_ticks": 179643323455,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/lib/rocq-runtime/rocqworker"
+   },
+   {
+    "pid": 71241,
+    "ppid": 70689,
+    "name": "rocqworker",
+    "exe": "rocqworker",
+    "cpu_pct": 1.0,
+    "rss_bytes": 579092480,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/lib/coq/../rocq-runtime/../rocq-runtime/rocqworker --kind=compile -q -w -deprecated-native-compiler-option -native-compiler ondemand -Q src/bedrock2 bedrock2 -Q src/bedrock2Examples bedrock2Examples -Q /Users",
+    "uid": 505,
+    "starttime_ticks": 179643323603,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/lib/rocq-runtime/rocqworker"
+   },
+   {
+    "pid": 71289,
+    "ppid": 70689,
+    "name": "rocqworker",
+    "exe": "rocqworker",
+    "cpu_pct": 0.0,
+    "rss_bytes": 503971840,
+    "cmdline": "/Users/u/.opam/bedrock2-flambda/lib/coq/../rocq-runtime/../rocq-runtime/rocqworker --kind=compile -q -w -deprecated-native-compiler-option -native-compiler ondemand -Q src/bedrock2 bedrock2 -Q src/bedrock2Examples bedrock2Examples -Q /Users",
+    "uid": 505,
+    "starttime_ticks": 179643323994,
+    "exe_path": "/Users/u/.opam/bedrock2-flambda/lib/rocq-runtime/rocqworker"
+   },
+   {
+    "pid": 84195,
+    "ppid": 1,
+    "name": "CleanMyMac_5_FinderSyncExtension",
+    "exe": "CleanMyMac_5_FinderSyncExtension",
+    "cpu_pct": 0.0,
+    "rss_bytes": 24526848,
+    "cmdline": "/Applications/CleanMyMac_5.app/Contents/PlugIns/CleanMyMac_5_FinderSyncExtension.appex/Contents/MacOS/CleanMyMac_5_FinderSyncExtension",
+    "uid": 505,
+    "starttime_ticks": 179614305948,
+    "exe_path": "/Applications/CleanMyMac_5.app/Contents/PlugIns/CleanMyMac_5_FinderSyncExtension.appex/Contents/MacOS/CleanMyMac_5_FinderSyncExtension"
+   },
+   {
+    "pid": 84206,
+    "ppid": 1,
+    "name": "CleanMyMac_5_HealthMonitor",
+    "exe": "CleanMyMac_5_HealthMonitor",
+    "cpu_pct": 0.0,
+    "rss_bytes": 58572800,
+    "cmdline": "/Applications/CleanMyMac_5.app/Contents/Library/LoginItems/CleanMyMac_5_HealthMonitor.app/Contents/MacOS/CleanMyMac_5_HealthMonitor",
+    "uid": 505,
+    "starttime_ticks": 179614306961,
+    "exe_path": "/Applications/CleanMyMac_5.app/Contents/Library/LoginItems/CleanMyMac_5_HealthMonitor.app/Contents/MacOS/CleanMyMac_5_HealthMonitor"
+   },
+   {
+    "pid": 90519,
+    "ppid": 1,
+    "name": "XProtectPluginSe",
+    "exe": "XProtectPluginService",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179532143334,
+    "exe_path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService"
+   },
+   {
+    "pid": 94050,
+    "ppid": 1,
+    "name": "CleanMyMac_5_Men",
+    "exe": "CleanMyMac_5_Men",
+    "cpu_pct": 0.0,
+    "rss_bytes": 36257792,
+    "cmdline": "com.macpaw.CleanMyMac5.Menu",
+    "uid": 505,
+    "starttime_ticks": 179510623487,
+    "exe_path": ""
+   },
+   {
+    "pid": 94692,
+    "ppid": 1,
+    "name": "com.macpaw.Clean",
+    "exe": "com.macpaw.CleanMyMac5.Agent",
+    "cpu_pct": 0.0,
+    "rss_bytes": 0,
+    "cmdline": "",
+    "uid": 0,
+    "starttime_ticks": 179510628231,
+    "exe_path": "/Library/PrivilegedHelperTools/com.macpaw.CleanMyMac5.Agent"
+   }
+  ],
+  "exe_to_app": {
+   "xprotect": "XProtect",
+   "arq": "Arq",
+   "arqmonitor": "Arq",
+   "arqagent": "Arq",
+   "gnumake": "Xcode",
+   "cleanmymac_5_findersyncextension": "CleanMyMac_5",
+   "cleanmymac_5_healthmonitor": "CleanMyMac_5",
+   "xprotectpluginservice": "XProtect"
+  },
+  "expected": {
+   "9109": [
+    "Codex",
+    "app"
+   ],
+   "43509": [
+    "Codex",
+    "app"
+   ],
+   "14049": [
+    "Adobe Creative Cloud",
+    "app"
+   ],
+   "44890": [
+    "Arq Backup",
+    "app"
+   ],
+   "51562": [
+    "Arq Backup",
+    "app"
+   ],
+   "51564": [
+    "Arq Backup",
+    "app"
+   ],
+   "65938": [
+    "opam",
+    "tool"
+   ],
+   "65962": [
+    "Make",
+    "tool"
+   ],
+   "67766": [
+    "Make",
+    "tool"
+   ],
+   "67810": [
+    "Make",
+    "tool"
+   ],
+   "67878": [
+    "Make",
+    "tool"
+   ],
+   "70510": [
+    "Make",
+    "tool"
+   ],
+   "70655": [
+    "Make",
+    "tool"
+   ],
+   "70689": [
+    "Make",
+    "tool"
+   ],
+   "71085": [
+    "Rocq",
+    "tool"
+   ],
+   "71215": [
+    "Rocq",
+    "tool"
+   ],
+   "71241": [
+    "Rocq",
+    "tool"
+   ],
+   "71289": [
+    "Rocq",
+    "tool"
+   ],
+   "84195": [
+    "CleanMyMac",
+    "app"
+   ],
+   "84206": [
+    "CleanMyMac",
+    "app"
+   ],
+   "94050": [
+    "CleanMyMac",
+    "app"
+   ],
+   "94692": [
+    "CleanMyMac",
+    "app"
+   ],
+   "0": [
+    "Kernel",
+    "system"
+   ],
+   "55140": [
+    "Kernel",
+    "system"
+   ],
+   "1": [
+    "macOS Core",
+    "system"
+   ],
+   "595": [
+    "macOS Core",
+    "system"
+   ],
+   "635": [
+    "macOS Security",
+    "system"
+   ],
+   "24535": [
+    "macOS Security",
+    "system"
+   ],
+   "90519": [
+    "macOS Security",
+    "system"
+   ],
+   "651": [
+    "macOS Services",
+    "system"
+   ],
+   "671": [
+    "macOS Services",
+    "system"
+   ],
+   "669": [
+    "Display Server",
+    "system"
+   ],
+   "35329": [
+    "macOS Security",
+    "system"
+   ]
+  }
+ }
+]

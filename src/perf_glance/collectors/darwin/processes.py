@@ -110,6 +110,10 @@ def read_processes(
 
 
 def get_aggregate_cpu_times() -> float:
-    """Return total CPU-seconds across all cores (analogous to Linux ticks sum)."""
+    """Return total CPU time across all cores in 1/100 s ticks (analogous to Linux ticks sum).
+
+    Must use the same unit as the per-process times in read_processes()
+    (CPU-seconds * 100), so cpu_pct is the share of the whole machine.
+    """
     cpu_count = psutil.cpu_count() or 1
-    return time.monotonic() * cpu_count
+    return time.monotonic() * cpu_count * 100

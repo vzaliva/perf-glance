@@ -99,6 +99,24 @@ id = "app.cleanmymac_health"
 exe = "cleanmymac_5_healthmonitor"
 name = "CleanMyMac"
 
+[[app]]
+id = "app.cleanmymac_findersync"
+exe = "cleanmymac_5_findersyncextension"
+name = "CleanMyMac"
+
+# Menu agent with an unreadable exe path: only the 16-char comm name is left.
+[[app]]
+id = "app.cleanmymac_menu_truncated"
+exe = "cleanmymac_5_men"
+cmdline = "com.macpaw.cleanmymac5"
+name = "CleanMyMac"
+
+# Root-owned privileged helper (empty cmdline for non-root readers).
+[[app]]
+id = "app.cleanmymac_agent"
+exe = "com.macpaw.cleanmymac5.agent"
+name = "CleanMyMac"
+
 # 1Password
 [[app]]
 id = "app.1password"
@@ -120,6 +138,18 @@ name = "Grammarly"
 [[app]]
 id = "app.arq"
 exe = "arqmonitor"
+name = "Arq Backup"
+
+[[app]]
+id = "app.arq_main"
+exe = "arq"
+cmdline = "/arq.app/"
+name = "Arq Backup"
+
+# Root-owned backup agent (empty cmdline for non-root readers).
+[[app]]
+id = "app.arq_agent"
+exe = "arqagent"
 name = "Arq Backup"
 
 # macOS terminals

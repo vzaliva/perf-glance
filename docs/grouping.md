@@ -79,6 +79,14 @@ Scans `.desktop` files in configurable directories (e.g. `/usr/share/application
 basename, `Name` → display name, `StartupWMClass` → secondary match for Electron.
 Merge order: user config > built-in patterns > desktop scan.
 
+On macOS the same fallback map is filled from `.app` bundles: a process whose exe
+lives in `Foo.app/Contents/...` maps to the bundle's `CFBundleName`.
+
+The desktop/bundle fallback never applies to exes claimed by a system category,
+a generic parent, or a tool rule without a `cmdline` filter. For example, macOS
+`/usr/bin/make` runs `Xcode.app/.../gnumake`; it is Make, not an "Xcode" app, and
+the build it runs is not pulled under Xcode.
+
 ### Layer 1: Application Recognition
 
 Apps are identified by exe + optional cmdline pattern. **Families** control
@@ -94,22 +102,35 @@ child detection:
 - unset: standard tree-walk only
 
 Groups are keyed by `(name, uid)` — same app run by different users → separate
-groups.
+groups. Exception: app processes run by a system account (root or a service
+account: uid below 501 on macOS, below 1000 on Linux) fold into the same app's row
+of a login user — the current user if they run it, else the only login user who
+does. E.g. CleanMyMac's root agent joins the user's CleanMyMac row.
+
+The User column says who is in a row: one user → that user; an app row with
+root/system helpers → `<user>+` (sub-rows show each part's own user); the shared
+system row for everyone but you → `root`, `root+` (root plus other people's
+session daemons), `system` (service accounts only) or `users`. The `u` filter
+(current user only) keeps `<user>+` rows.
 
 ### Layer 2: Build / Tool Grouping
 
 Exe match against built-in and user-configured tool patterns. Tools **reclaim**
 from Layer 1 in general (for example under Firefox or Claude, so a Lean build
-started by Claude shows up as its own "Lean build" group). Exception: apps
-whose rule sets `no_tool_reclaim = true` (built-in: Codex, Cursor, Cursor Agent)
+started by Claude or Codex shows up as its own "Lean (N procs)" group). Exception:
+apps whose rule sets `no_tool_reclaim = true` (built-in: Cursor, Cursor Agent, pi)
 keep their tool processes.
 
 ### Layer 3: System Categories
 
 Exe list, `exe_prefix` (e.g. `gvfsd` matches `gvfsd-fuse`, `gvfsd-metadata`),
-or a match function (Kernel: empty cmdline). Categories include Kernel, Display
-Server, Window Manager, Audio, Network, Bluetooth, File Services, Security /
-Auth, Session / Desktop, Logging / Monitoring, Virtualization.
+or a match function (Kernel: empty cmdline and no exe path). Categories include
+Kernel, Display Server, Window Manager, Audio, Network, Bluetooth, File Services,
+Security / Auth, Session / Desktop, Logging / Monitoring, Virtualization.
+
+On macOS a non-root user sees an empty cmdline for every root daemon, but the
+exe path is still known; such processes are matched by app rules (Layer 1) and
+system categories like any other, and only fall back to Layer 4 otherwise.
 
 `category_override` rules in `rules.d` can move an exe into a category or
 exclude it (empty string → Layer 4).

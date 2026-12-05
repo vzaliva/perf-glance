@@ -101,3 +101,43 @@ def test_darwin_processes_uses_psutil(monkeypatch: "pytest.MonkeyPatch") -> None
     assert p.rss_bytes == 4096 * 10
     assert p.starttime_ticks == int(1700000000.0 * 100)
     assert 42 in per_pid
+
+
+def test_darwin_process_cpu_pct_is_share_of_machine(monkeypatch: "pytest.MonkeyPatch") -> None:
+    """One process busy on one of 8 cores for 1 s is 12.5% of the machine.
+
+    get_aggregate_cpu_times() and per-process times must share a unit (1/100 s);
+    a mismatch made every macOS process ~100x too high and capped at 100.
+    """
+    from perf_glance.collectors.darwin import processes as darwin_proc
+
+    clock = {"t": 1000.0}
+    busy = {"cpu": 10.0}
+    monkeypatch.setattr(darwin_proc.time, "monotonic", lambda: clock["t"])
+    monkeypatch.setattr(darwin_proc.psutil, "cpu_count", lambda: 8)
+    monkeypatch.setattr(darwin_proc, "_list_pids", lambda: [42])
+
+    def fake_process(pid: int) -> MagicMock:
+        m = MagicMock()
+        m.oneshot.return_value = m
+        m.__enter__ = lambda s: s
+        m.__exit__ = MagicMock(return_value=False)
+        m.name.return_value = "worker"
+        m.ppid.return_value = 1
+        m.exe.return_value = "/usr/bin/worker"
+        m.cmdline.return_value = ["worker"]
+        m.uids.return_value = SimpleNamespace(real=501)
+        m.memory_info.return_value = SimpleNamespace(rss=0)
+        m.cpu_times.return_value = SimpleNamespace(user=busy["cpu"], system=0.0)
+        m.create_time.return_value = 0.0
+        return m
+
+    monkeypatch.setattr(darwin_proc.psutil, "Process", fake_process)
+
+    t0 = darwin_proc.get_aggregate_cpu_times()
+    _, prev = darwin_proc.read_processes(0.0, t0, None)
+    clock["t"] += 1.0
+    busy["cpu"] += 1.0
+    t1 = darwin_proc.get_aggregate_cpu_times()
+    procs, _ = darwin_proc.read_processes(t0, t1, prev)
+    assert abs(procs[0].cpu_pct - 12.5) < 1e-9

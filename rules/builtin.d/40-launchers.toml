@@ -281,3 +281,15 @@ min_argv = 3
 [[launcher.step]]
 kind = "first_non_flag"
 start_index = 2
+
+# OCaml bytecode runtime: `ocamlrun ../ocamlopt ...` (OCaml bootstrap builds)
+# resolves to the bytecode program, so compiler runs match the OCaml tool rules.
+[[launcher]]
+id = "launcher.ocamlrun"
+exe = "ocamlrun"
+[[launcher.step]]
+kind = "first_non_flag"
+start_index = 1
+flags_with_value = ["-I"]
+[launcher.transform]
+basename = true
