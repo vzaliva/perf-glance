@@ -30,7 +30,11 @@ _BRAILLE_DOWN = (
 
 # Per-core right-panel layout per column: "C00 " + chart + " 100%"
 _LABEL_W = 4   # "C00 "
-_METRIC_W = 11  # " 100% 5.1G"
+_METRIC_W = 11  # " 100% ↯5.1"
+_FREQ_ICON = "↯"  # marks clock frequency (GHz), distinct from memory "G"
+# Thermometer (U+1F321, no VS16). Rich counts it as 1 cell, but emoji fonts
+# may draw it 2 wide, so the right-aligned header reserves one spare cell.
+_TEMP_ICON = "\U0001F321"
 _GAP_W   = 2   # space between the two core columns
 # Fraction of terminal width given to the left aggregate graph
 _GRAPH_FRAC = 0.52
@@ -228,14 +232,14 @@ class CPUSection(Static):
         # ── Header (full width) ───────────────────────────────────────────────
         text.append("CPU", style=graph_color)
         if show_freq and snapshot.frequency_ghz is not None:
-            text.append(f"  {snapshot.frequency_ghz:.1f}GHz (core avg),")
+            text.append(f"  {_FREQ_ICON}{snapshot.frequency_ghz:.1f}GHz (core avg),")
         text.append(f"  {snapshot.aggregate_pct:.0f}%")
 
         right_plain = ""
         if show_temp and temp is not None:
-            right_plain = f"Temp: {temp:.0f}°C"
+            right_plain = f"{_TEMP_ICON}{temp:.0f}°C"
         if right_plain:
-            gap = max(2, term_w - len(text.plain) - len(right_plain))
+            gap = max(2, term_w - len(text.plain) - len(right_plain) - 1)
             text.append(" " * gap)
             text.append(right_plain, style=_temp_color(temp, theme))  # type: ignore[arg-type]
         text.append("\n")
@@ -248,8 +252,8 @@ class CPUSection(Static):
         n_rows = max(2, (n_cores + 1) // 2)  # rows of per-core display
         if n_rows % 2:                        # must be even for symmetric axis
             n_rows += 1
-        # At narrow widths, hide per-core frequency to save space
-        metric_w = _METRIC_W if show_freq else _METRIC_W - 5  # " 100%" vs " 100% 5.1G"
+        # Without frequency, drop the per-core freq column to save space
+        metric_w = _METRIC_W if show_freq else _METRIC_W - 5  # " 100%" vs " 100% ↯5.1"
         # Fixed overhead per core-panel row: 2*(label + metric) + gap
         core_fixed = 2 * _LABEL_W + 2 * metric_w + _GAP_W
         sep_w = 2                             # " │"
@@ -287,7 +291,7 @@ class CPUSection(Static):
                     line.append(char, style=seg_color or "dim")
                 metrics = f" {pct:3.0f}%"
                 if freq_ghz is not None:
-                    metrics += f" {freq_ghz:.1f}G"
+                    metrics += f" {_FREQ_ICON}{freq_ghz:.1f}"
                 line.append(f"{metrics:<{metric_w}}", style=_cpu_color(pct, theme))
             c_lines.append(line)
 
