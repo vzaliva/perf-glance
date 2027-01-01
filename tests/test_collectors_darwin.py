@@ -160,3 +160,49 @@ def test_darwin_cpu_single_frequency_is_not_per_core(monkeypatch: "pytest.Monkey
     )
 
     assert darwin_cpu.read_cpu(None).per_core_freq_ghz is None
+
+
+def test_darwin_processes_denied_by_psutil_are_read_from_ps(
+    monkeypatch: "pytest.MonkeyPatch",
+) -> None:
+    """Other users' processes deny memory_info/cpu_times; ps supplies both."""
+    import psutil
+    from perf_glance.collectors.darwin import processes as darwin_proc
+
+    def fake_process(pid: int) -> MagicMock:
+        m = MagicMock()
+        m.oneshot.return_value = m
+        m.__enter__ = lambda s: s
+        m.__exit__ = MagicMock(return_value=False)
+        m.name.return_value = "logd"
+        m.ppid.return_value = 1
+        m.exe.return_value = "/usr/libexec/logd"
+        m.cmdline.side_effect = psutil.AccessDenied(pid)
+        m.uids.return_value = SimpleNamespace(real=0)
+        m.memory_info.side_effect = psutil.AccessDenied(pid)
+        m.cpu_times.side_effect = psutil.AccessDenied(pid)
+        m.create_time.return_value = 0.0
+        return m
+
+    ps_calls = []
+
+    def fake_run(args: list[str], **kwargs: object) -> SimpleNamespace:
+        ps_calls.append(args)
+        return SimpleNamespace(stdout="    7  18672  66:36.42\n    8   1024   0:00.50\n")
+
+    monkeypatch.setattr(darwin_proc, "_list_pids", lambda: [7, 8, 9])
+    monkeypatch.setattr(darwin_proc.psutil, "Process", fake_process)
+    monkeypatch.setattr(darwin_proc.subprocess, "run", fake_run)
+
+    ticks = 66 * 60 * 100 + 3642
+    procs, per_pid = darwin_proc.read_processes(0.0, 1000.0, {7: (ticks - 100, 0), 9: (5, 5)})
+
+    assert len(ps_calls) == 1
+    by_pid = {p.pid: p for p in procs}
+    assert by_pid[7].rss_bytes == 18672 * 1024
+    assert by_pid[7].cpu_pct == 10.0
+    assert per_pid[7][0] == ticks
+    # Unknown to ps as well: shown as zero, and no baseline to spike from
+    assert by_pid[9].rss_bytes == 0
+    assert by_pid[9].cpu_pct == 0.0
+    assert 9 not in per_pid
