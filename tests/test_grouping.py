@@ -1250,3 +1250,38 @@ def test_program_run_through_the_dynamic_loader() -> None:
         "/lib64/ld-linux-x86-64.so.2 /usr/sbin/rsyslogd -n",
     )])
     assert rows["Logging / Monitoring"] == {42}
+
+
+@pytest.mark.parametrize("cmdline, label", [
+    ("java -jar app.jar", "app"),
+    ("java -Xmx2g -jar /opt/x/Tool-1.2.3.JAR --port 80", "tool-1.2.3"),
+    ("java -cp /opt/x/lib.jar com.example.Main", "main"),
+])
+def test_java_label_is_jar_or_class_name(cmdline: str, label: str) -> None:
+    from perf_glance.grouping.process_groups import proc_label
+
+    assert proc_label(MockProcess(50, 1, "java", "java", 0.0, 0, cmdline)) == label
+
+
+def test_bazel_server_with_readable_exe() -> None:
+    """Your own Bazel server's exe resolves to java; it runs A-server.jar."""
+    rows = _rows([MockProcess(
+        51, 1, "java", "java", 0.0, 900_000_000,
+        "bazel(myws) -Xmx2g -jar /home/u/.cache/bazel/install/x/A-server.jar",
+    )])
+    assert rows["Bazel"] == {51}
+
+
+@pytest.mark.parametrize("category, exes", [
+    ("Web / Proxy", ["nginx", "haproxy", "squid", "pinger", "log_file_daemon", "apache2", "httpd"]),
+    ("Network", ["lldpd", "snmpd", "dropbear"]),
+    ("Logging / Monitoring", ["syslogd"]),
+    ("Security / Auth", ["fail2ban-server"]),
+    ("Virtualization", ["docker-proxy", "virtqemud", "virtiofsd"]),
+    ("Arista EOS", ["inotifyrun", "FileClock", "core_annotate_util", "SharedSecretProfile"]),
+])
+def test_server_daemon_category(category: str, exes: list[str]) -> None:
+    processes = [
+        MockProcess(60 + i, 1, exe, exe, 0.0, 10_000_000, exe) for i, exe in enumerate(exes)
+    ]
+    assert _rows(processes)[category] == {p.pid for p in processes}

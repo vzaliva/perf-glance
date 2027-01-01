@@ -256,7 +256,7 @@ Post-processing options:
 2. `lowercase`
 3. `strip_trailing_punct`
 4. `strip_npm_scope`
-5. `java_class_tail`
+5. `java_class_tail` (`com.example.Main` -> `Main`; `/path/app.jar` -> `app`)
 6. `generic_entrypoint_fallback`
 
 Minimal example:

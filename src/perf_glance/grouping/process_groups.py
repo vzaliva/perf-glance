@@ -202,7 +202,11 @@ def _apply_transform(value: str, rule: LauncherRule) -> str:
         transformed = _strip_npm_scope(transformed)
 
     if t.java_class_tail:
-        transformed = transformed.split(".")[-1] if "." in transformed else transformed
+        # The value is a class name (com.example.Main) or, after -jar, a file.
+        if transformed.lower().endswith(".jar"):
+            transformed = transformed.split("/")[-1][:-len(".jar")]
+        else:
+            transformed = transformed.split(".")[-1]
 
     if t.generic_entrypoint_fallback and "/" in transformed:
         base = _normalize_exe(transformed.split("/")[-1])

@@ -429,8 +429,9 @@ category = "build"
 [[tool]]
 id = "tool.bazel"
 exe = "bazel"
-# The server process is named "bazel(<workspace>)".
-exe_regex = 'bazelisk|bazel-real|bazel\(.*\)'
+# The server process is named "bazel(<workspace>)"; where its exe is readable
+# it is java running A-server.jar.
+exe_regex = 'bazelisk|bazel-real|bazel\(.*\)|a-server'
 name = "Bazel"
 category = "build"
 
