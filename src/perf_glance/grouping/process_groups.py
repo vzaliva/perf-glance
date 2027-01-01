@@ -251,8 +251,8 @@ def _resolve_as_script_fallback(parts: list[str]) -> str | None:
         arg = parts[i]
         if arg == "-m" and i + 1 < len(parts):
             return _normalize_exe(parts[i + 1])
-        if arg == "-c" and i + 1 < len(parts):
-            return _normalize_exe(parts[i + 1])
+        if arg == "-c":
+            return None  # inline code, not a program: keep the runtime's name
         if arg.startswith("-"):
             i += 1
             continue
@@ -290,7 +290,9 @@ def _effective_exe(
         if resolved:
             return resolved
 
-    if exe_lower in transparent_runtimes:
+    # Only without launcher rules: a rule that gave up (abort_flags) must not be
+    # overruled by guessing.
+    if not candidate_exes and exe_lower in transparent_runtimes:
         fallback = _resolve_as_script_fallback(parts)
         if fallback:
             return fallback

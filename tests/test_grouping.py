@@ -1309,3 +1309,22 @@ def test_adobe_helpers_and_sshd_helpers() -> None:
     ])
     assert rows["Adobe Creative Cloud"] == {81, 82}
     assert rows["Network"] == {83}
+
+
+@pytest.mark.parametrize("exe, cmdline, label", [
+    ("python3", "python3 -c import os; os.getcwd()", "python3"),
+    ("python3.12", "/u/tools/bin/python -c from x import y", "python3.12"),
+    ("python3.14", "python3 -c import os", "python3.14"),
+    ("python3.14", "python3.14 -c import os", "python3.14"),
+    ("node", "node -e console.log(1)", "node"),
+    ("node", "/usr/bin/node --print process.version", "node"),
+    ("perl", "perl -ne print", "perl"),
+    ("ruby", "ruby -e sleep", "ruby"),
+    ("python3", "python3 /opt/x/job.py -c conf.toml", "job.py"),
+    ("python3", "python3 -m http.server", "http.server"),
+])
+def test_inline_code_is_not_a_program_name(exe: str, cmdline: str, label: str) -> None:
+    """`python -c "import x"` is python, not a program called "import"."""
+    from perf_glance.grouping.process_groups import proc_label
+
+    assert proc_label(MockProcess(90, 1, exe, exe, 0.0, 0, cmdline)) == label

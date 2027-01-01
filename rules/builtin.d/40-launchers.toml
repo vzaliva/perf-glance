@@ -149,6 +149,7 @@ exe = "node"
 [[launcher.step]]
 kind = "first_non_flag"
 start_index = 1
+abort_flags = ["-e", "--eval", "-p", "--print"]
 # Node CLIs that rewrite process.title (e.g. pi) leave argv = ["<title>"];
 # fall back to argv[0] so they are identified by their title.
 [[launcher.step]]
@@ -186,6 +187,7 @@ exe = "ruby"
 [[launcher.step]]
 kind = "first_non_flag"
 start_index = 1
+abort_flags = ["-e"]
 [launcher.transform]
 generic_entrypoint_fallback = true
 
@@ -195,6 +197,7 @@ exe = "perl"
 [[launcher.step]]
 kind = "first_non_flag"
 start_index = 1
+abort_flags = ["-e", "-E", "-ne", "-pe", "-lane", "-nle"]
 [launcher.transform]
 generic_entrypoint_fallback = true
 

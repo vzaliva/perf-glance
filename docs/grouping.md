@@ -41,6 +41,7 @@ Many processes run behind a launcher. We resolve to the **actual program**:
 - **`python -m module`** → *module*
 - **uv / uvx**: `uv run mytool` → *mytool*; `uvx perf-glance` → *perf-glance*
 - **npm / npx**: `npm exec @scope/pkg` → *pkg*
+- **Inline code** (`python -c`, `node -e`, `perl -e`): stays the interpreter
 - **java**: `java -jar app.jar` → *app*
 - **go run**: `go run main.go` → *main*
 - **Shells** (bash, sh, fish, etc.): `bash ./start.sh` → *start*
