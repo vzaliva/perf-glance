@@ -11,6 +11,7 @@ import io
 import json
 import os
 import pwd
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -18,6 +19,7 @@ from perf_glance.collectors import get_aggregate_cpu_times, read_memory, read_pr
 from perf_glance.config import load_config
 from perf_glance.dump_groups import dump_group_tree
 from perf_glance.grouping import group_processes
+from perf_glance.grouping.app_bundles import update_bundle_map
 from perf_glance.grouping.desktop_entries import scan_desktop_entries
 from perf_glance.grouping.rules_loader import LauncherRule, SystemCategory
 
@@ -153,13 +155,17 @@ def main() -> None:
     args = parser.parse_args()
 
     config = load_config(args.config)
-    dirs = getattr(config.grouping, "desktop_dirs", []) or []
-    exe_to_app = scan_desktop_entries(dirs) if dirs else {}
+    exe_to_app: dict[str, str] = {}
+    if sys.platform != "darwin":
+        dirs = getattr(config.grouping, "desktop_dirs", []) or []
+        exe_to_app = scan_desktop_entries(dirs) if dirs else {}
 
     cpu_total = get_aggregate_cpu_times()
     processes, _ = read_processes(0.0, cpu_total, None)
     processes = sorted(processes, key=lambda p: (p.pid, p.starttime_ticks))
     memory = read_memory()
+    if sys.platform == "darwin":
+        update_bundle_map(processes, exe_to_app)
 
     groups = group_processes(
         processes,

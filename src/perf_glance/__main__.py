@@ -15,15 +15,21 @@ def run_dump_groups(config_path: Path | None, sort_by: str = "cpu") -> None:
     from perf_glance.collectors import get_aggregate_cpu_times, read_memory, read_processes
     from perf_glance.dump_groups import dump_group_tree
     from perf_glance.grouping import group_processes
+    from perf_glance.grouping.app_bundles import update_bundle_map
     from perf_glance.grouping.desktop_entries import scan_desktop_entries
 
     config = load_config(config_path)
-    dirs = getattr(config.grouping, "desktop_dirs", []) or []
-    exe_to_app = scan_desktop_entries(dirs) if dirs else {}
+    # App names come from .desktop files, or on macOS from .app bundles, as in app.py.
+    exe_to_app: dict[str, str] = {}
+    if sys.platform != "darwin":
+        dirs = getattr(config.grouping, "desktop_dirs", []) or []
+        exe_to_app = scan_desktop_entries(dirs) if dirs else {}
 
     cpu_total = get_aggregate_cpu_times()
     processes, _ = read_processes(0.0, cpu_total, None)
     memory = read_memory()
+    if sys.platform == "darwin":
+        update_bundle_map(processes, exe_to_app)
     groups = group_processes(
         processes,
         memory.ram_total_bytes,
