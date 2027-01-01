@@ -126,7 +126,11 @@ keep their tool processes.
 Exe list, `exe_prefix` (e.g. `gvfsd` matches `gvfsd-fuse`, `gvfsd-metadata`),
 or a match function (Kernel: empty cmdline and no exe path). Categories include
 Kernel, Display Server, Window Manager, Audio, Network, Bluetooth, File Services,
-Security / Auth, Session / Desktop, Logging / Monitoring, Virtualization.
+Security / Auth, Session / Desktop, Logging / Monitoring, Virtualization, Web /
+Proxy, FRR Routing, Arista EOS, and the multiplexers herdr and rex.
+
+A terminal multiplexer gets a system category rather than an app rule: an app
+rule would also claim every program running in its panes.
 
 On macOS a non-root user sees an empty cmdline for every root daemon, but the
 exe path is still known; such processes are matched by app rules (Layer 1) and

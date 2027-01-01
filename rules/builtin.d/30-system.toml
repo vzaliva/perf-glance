@@ -71,6 +71,9 @@ exe = [
   "avahi-daemon",
   "sshd",
   "modemmanager",
+  "lldpd",
+  "snmpd",
+  "dropbear",
 ]
 
 [[system_category]]
@@ -104,6 +107,7 @@ exe_prefix = ["gvfsd", "gvfs-", "tracker-miner", "tracker-extract", "tracker-xdg
 id = "sys.security"
 name = "Security / Auth"
 exe = [
+  "fail2ban-server",
   "polkitd",
   "polkit-agent-helper-1",
   "gnome-keyring-daemon",
@@ -161,7 +165,7 @@ exe_prefix = ["gdm"]
 [[system_category]]
 id = "sys.logging"
 name = "Logging / Monitoring"
-exe = ["rsyslogd", "systemd-journald", "kerneloops", "abrtd", "systemd-oomd"]
+exe = ["rsyslogd", "systemd-journald", "kerneloops", "abrtd", "systemd-oomd", "syslogd"]
 
 [[system_category]]
 id = "sys.virtualization"
@@ -177,7 +181,11 @@ exe = [
   "podman",
   "conmon",
   "systemd-machined",
+  "docker-proxy",
+  "virtqemud",
+  "virtiofsd",
 ]
+exe_prefix = ["qemu-system-", "containerd-shim"]
 
 [[system_category]]
 id = "sys.software_updates"
@@ -203,4 +211,8 @@ exe = [
 [[system_category]]
 id = "sys.shells"
 name = "Shells"
-exe = ["bash", "dash", "sh", "zsh", "fish", "ksh", "tcsh", "csh"]
+# A login shell whose exe is unreadable (another user's) shows as "-bash".
+exe = [
+  "bash", "dash", "sh", "zsh", "fish", "ksh", "tcsh", "csh",
+  "-bash", "-dash", "-sh", "-zsh", "-fish", "-ksh", "-tcsh", "-csh",
+]

@@ -1182,3 +1182,71 @@ def test_mixed_system_row_labels(monkeypatch: pytest.MonkeyPatch) -> None:
     assert label([d(700, svc), d(701, 0), d(702, other)]) == "root+"
     assert label([d(700, 0), d(701, other), d(702, other + 1)]) == "root+"
     assert label([d(700, 0)]) == "root"
+
+
+# ── Server hosts: multiplexers, routing daemons, VMs ────────────────────
+
+def _rows(processes: list[MockProcess]) -> dict[str, set[int]]:
+    from perf_glance.grouping.process_groups import group_processes
+
+    rows: dict[str, set[int]] = {}
+    for g in group_processes(processes, RAM, _minimal_config(), None):
+        rows.setdefault(g.name, set()).update(p.pid for p in g.processes)
+    return rows
+
+
+@pytest.mark.parametrize("mux", ["herdr", "rex"])
+def test_multiplexer_does_not_claim_pane_processes(mux: str) -> None:
+    """The multiplexer server has its own row; programs in its panes, under a
+    shell or started directly, keep theirs."""
+    rows = _rows([
+        MockProcess(10, 1, mux, mux, 0.0, 80_000_000, f"/home/u/.local/bin/{mux} server"),
+        MockProcess(11, 10, "bash", "bash", 0.0, 8_000_000, "-bash"),
+        MockProcess(12, 11, "claude", "claude", 0.0, 300_000_000, "claude"),
+        MockProcess(13, 10, "claude", "claude", 0.0, 300_000_000, "claude --resume x"),
+        MockProcess(14, 11, "btop", "btop", 0.0, 40_000_000, "btop"),
+    ])
+    assert rows[mux] == {10}
+    assert rows["Claude"] == {12, 13}
+    assert rows["btop"] == {14}
+
+
+def test_server_daemons_share_category_rows() -> None:
+    rows = _rows([
+        MockProcess(20, 1, "bgpd", "bgpd", 0.0, 12_000_000, "/usr/lib/frr/bgpd -d"),
+        MockProcess(21, 1, "zebra", "zebra", 0.0, 12_000_000, "/usr/lib/frr/zebra -d"),
+        MockProcess(22, 1, "Bgp-main", "Bgp-main", 0.0, 200_000_000, "Bgp"),
+        MockProcess(23, 1, "Sysdb", "Sysdb", 0.0, 200_000_000, "Sysdb"),
+        MockProcess(24, 1, "AgentMonitorWor", "AgentMonitorWorker-1", 0.0, 80_000_000, "AgentMonitorWorker-1"),
+        MockProcess(25, 1, "qemu-system-x86", "qemu-system-x86_64", 0.0, 900_000_000, "qemu-system-x86_64 -enable-kvm"),
+        MockProcess(26, 1, "containerd-shim", "containerd-shim-runc-v2", 0.0, 10_000_000, "containerd-shim-runc-v2 -id a"),
+    ])
+    assert rows["FRR Routing"] == {20, 21}
+    assert rows["Arista EOS"] == {22, 23, 24}
+    assert rows["Virtualization"] == {25, 26}
+
+
+@pytest.mark.parametrize("exe, cmdline", [
+    ("bazel(myws)", "bazel(myws) --add-opens=java.base/java.lang=ALL-UNNAMED"),
+    ("bazelisk", "bazelisk build //..."),
+])
+def test_bazel_server_and_wrappers_are_bazel(exe: str, cmdline: str) -> None:
+    rows = _rows([MockProcess(30, 1, exe, exe, 0.0, 900_000_000, cmdline)])
+    assert rows["Bazel"] == {30}
+
+
+def test_other_users_login_shell_is_a_shell() -> None:
+    rows = _rows([
+        MockProcess(40, 1, "bash", "-bash", 0.0, 8_000_000, "-bash"),
+        MockProcess(41, 40, "btop", "btop", 0.0, 40_000_000, "btop"),
+    ])
+    assert rows["Shells"] == {40}
+    assert rows["btop"] == {41}
+
+
+def test_program_run_through_the_dynamic_loader() -> None:
+    rows = _rows([MockProcess(
+        42, 1, "ld-linux-x86-64", "ld-linux-x86-64.so.2", 0.0, 40_000_000,
+        "/lib64/ld-linux-x86-64.so.2 /usr/sbin/rsyslogd -n",
+    )])
+    assert rows["Logging / Monitoring"] == {42}

@@ -429,6 +429,8 @@ category = "build"
 [[tool]]
 id = "tool.bazel"
 exe = "bazel"
+# The server process is named "bazel(<workspace>)".
+exe_regex = 'bazelisk|bazel-real|bazel\(.*\)'
 name = "Bazel"
 category = "build"
 

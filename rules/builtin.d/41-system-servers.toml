@@ -1,0 +1,49 @@
+schema_version = 1
+
+# Server software commonly found on shared, virtualization and network hosts.
+#
+# Terminal multiplexers are system categories, not apps: an app rule would
+# also claim everything running in their panes.
+
+[[system_category]]
+id = "sys.herdr"
+name = "herdr"
+exe = ["herdr"]
+
+[[system_category]]
+id = "sys.rex"
+name = "rex"
+exe = ["rex"]
+
+[[system_category]]
+id = "sys.web"
+name = "Web / Proxy"
+# pinger and log_file_daemon are Squid helpers.
+exe = ["nginx", "haproxy", "squid", "pinger", "log_file_daemon", "apache2", "httpd"]
+
+[[system_category]]
+id = "sys.frr"
+name = "FRR Routing"
+exe = [
+  "watchfrr", "mgmtd", "zebra", "staticd", "bgpd", "ospfd", "ospf6d",
+  "isisd", "ripd", "ripngd", "pimd", "pim6d", "ldpd", "bfdd", "pathd",
+]
+
+# Arista EOS agents, e.g. in cEOS-lab containers. Agents with names too
+# generic to claim on any host (Arp, Launcher, Tunnel) are left out.
+[[system_category]]
+id = "sys.arista_eos"
+name = "Arista EOS"
+exe = [
+  "Aaa", "Acl", "ArfaAegis", "ArfaState", "Bfd", "BgpCliHelper", "Bgp-main",
+  "CliShell", "ConfigAgent", "ConnectedRoute", "Dot1x", "Ebra", "EosOomAdjust",
+  "Etba", "EventMgr", "FibServices", "Fru", "IgmpSnooping", "IpRib", "Ira",
+  "KernelFib", "KernelNetworkInfo", "L2Rib", "LacpTxAgent", "Lag", "Lldp",
+  "FileClock", "inotifyrun", "LogMonUtil", "McastCommon", "McastCommon6", "PerfMonitor", "PhyEthtool-1",
+  "PortSec", "PowerFuse", "ProcLauncher-1", "ProcMgr", "ProcMonitor", "Qos",
+  "ReloadCauseAgent", "RouteCache", "RouteInput", "SaveFossil", "Snmp",
+  "StageMgr", "Stp", "StpTopology", "StpTxRx", "SuperServer", "Sysdb",
+  "SysResMonitor", "Thermostat", "TopoAgent", "XcvrCentralAgent", "conlogd",
+  "rbfdu",
+]
+exe_prefix = ["AgentMonitor", "SharedSecretPro", "core_annotate"]

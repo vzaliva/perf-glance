@@ -293,3 +293,15 @@ start_index = 1
 flags_with_value = ["-I"]
 [launcher.transform]
 basename = true
+
+# A program started through the dynamic loader:
+# `/lib64/ld-linux-x86-64.so.2 /usr/sbin/rsyslogd -n`.
+[[launcher]]
+id = "launcher.ld_linux_x86_64"
+exe = "ld-linux-x86-64.so.2"
+[[launcher.step]]
+kind = "first_non_flag"
+start_index = 1
+flags_with_value = ["--library-path", "--inhibit-rpath", "--audit", "--preload", "--argv0"]
+[launcher.transform]
+basename = true
