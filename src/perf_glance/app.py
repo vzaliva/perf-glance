@@ -24,6 +24,7 @@ from perf_glance.collectors import (
     read_processes,
     read_temperature,
 )
+from perf_glance.collectors.topology import read_core_kinds
 from perf_glance.config import Config, load_config
 from perf_glance.grouping import group_processes
 import sys
@@ -114,7 +115,7 @@ class PerfGlanceApp(App):
 
     def compose(self) -> ComposeResult:
         with Vertical():
-            yield CPUSection(id="cpu")
+            yield CPUSection(id="cpu", core_kinds=read_core_kinds())
             yield MemorySection(id="memory")
             with Container(id="process-container"):
                 yield ProcessSection(id="processes")

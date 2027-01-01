@@ -20,6 +20,7 @@ Additional screenshots: [linux](docs/linux_screenshot.png), [mac](docs/mac_scree
 ## Features
 
 - CPU utilization with per-core bars and historical graph
+- Performance and efficiency cores listed separately, labelled `P` and `E`
 - CPU frequency and temperature (when available)
 - Memory (RAM and swap) with used/cached distinction
 - Hierarchical process grouping with expand/collapse

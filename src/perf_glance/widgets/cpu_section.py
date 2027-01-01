@@ -8,6 +8,7 @@ from rich.text import Text
 from textual.widgets import Static
 
 from perf_glance.collectors.cpu import CPUSnapshot
+from perf_glance.collectors.topology import CoreKind
 
 # Btop-style braille symbols: each char encodes two values (prev, curr) as 0-4 each.
 # Index = prev*5 + curr. "braille_up" fills from bottom, "braille_down" from top.
@@ -173,8 +174,9 @@ def _braille_per_core_chart(
 class CPUSection(Static):
     """CPU section: aggregate scrolling graph on the left, per-core charts on the right."""
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, core_kinds: tuple[CoreKind, ...] = (), **kwargs):
         super().__init__(*args, **kwargs)
+        self._core_kinds = core_kinds
         self._agg_history: deque[float] = deque(maxlen=600)
         self._core_history: list[deque[tuple[float, str]]] = []
         self._last_snapshot: CPUSnapshot | None = None
@@ -235,6 +237,20 @@ class CPUSection(Static):
             text.append(f"  {_FREQ_ICON}{snapshot.frequency_ghz:.1f}GHz (core avg),")
         text.append(f"  {snapshot.aggregate_pct:.0f}%")
 
+        # Core kinds: show fast cores first and mark each label with its kind.
+        # Ignore a topology that no longer matches the CPUs being reported.
+        kinds = self._core_kinds
+        if sorted(i for k in kinds for i in k.cpus) != list(range(n_cores)):
+            kinds = ()
+        if kinds:
+            text.append("  " + "+".join(f"{len(k.cpus)}{k.label}" for k in kinds))
+        order = [i for k in kinds for i in k.cpus] or list(range(n_cores))
+        labels = {
+            i: (k.label, "bold" if rank == 0 else "dim")
+            for rank, k in enumerate(kinds)
+            for i in k.cpus
+        }
+
         right_plain = ""
         if show_temp and temp is not None:
             right_plain = f"{_TEMP_ICON}{temp:.0f}°C"
@@ -274,19 +290,21 @@ class CPUSection(Static):
         for row in range(half):
             line = Text()
             for col in range(2):
-                idx = row + col * half
+                pos = row + col * half
                 if col == 1:
                     line.append(" " * _GAP_W)
-                if idx >= n_cores:
+                if pos >= n_cores:
                     line.append(" " * (_LABEL_W + core_chart_w + metric_w))
                     continue
+                idx = order[pos]
                 pct = per_core[idx]
                 history = list(self._core_history[idx])
                 segments = _braille_per_core_chart(history, core_chart_w, theme)
                 freq_ghz = None
                 if show_freq and snapshot.per_core_freq_ghz and idx < len(snapshot.per_core_freq_ghz):
                     freq_ghz = snapshot.per_core_freq_ghz[idx]
-                line.append(f"C{idx:<2} ", style="dim")
+                letter, label_style = labels.get(idx, ("C", "dim"))
+                line.append(f"{letter}{idx:<2} ", style=label_style)
                 for char, seg_color in segments:
                     line.append(char, style=seg_color or "dim")
                 metrics = f" {pct:3.0f}%"

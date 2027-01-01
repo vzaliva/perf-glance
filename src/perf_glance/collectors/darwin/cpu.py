@@ -19,7 +19,8 @@ def read_cpu(previous: CPUSnapshot | None = None) -> CPUSnapshot:
 
     per_core_freq = psutil.cpu_freq(percpu=True)
     per_core_freq_ghz: list[float | None] | None = None
-    if per_core_freq:
+    # Apple Silicon reports one machine-wide figure, which is no core's own.
+    if per_core_freq and len(per_core_freq) == len(current_raw):
         per_core_freq_ghz = [
             (f.current / 1000.0) if f is not None and f.current > 0 else None
             for f in per_core_freq

@@ -42,6 +42,7 @@ def test_darwin_cpu_uses_psutil(monkeypatch: "pytest.MonkeyPatch") -> None:
     monkeypatch.setattr(darwin_cpu.psutil, "cpu_times", lambda percpu=False: core_times2)
 
     snap2 = darwin_cpu.read_cpu(snap1)
+    assert snap2.per_core_freq_ghz == pytest.approx([2.4, 2.4])
     assert len(snap2.per_core_pct) == 2
     assert all(0.0 <= p <= 100.0 for p in snap2.per_core_pct)
 
@@ -141,3 +142,21 @@ def test_darwin_process_cpu_pct_is_share_of_machine(monkeypatch: "pytest.MonkeyP
     t1 = darwin_proc.get_aggregate_cpu_times()
     procs, _ = darwin_proc.read_processes(t0, t1, prev)
     assert abs(procs[0].cpu_pct - 12.5) < 1e-9
+
+
+def test_darwin_cpu_single_frequency_is_not_per_core(monkeypatch: "pytest.MonkeyPatch") -> None:
+    """One machine-wide frequency must not be shown against the first core."""
+    import collections
+
+    from perf_glance.collectors.darwin import cpu as darwin_cpu
+
+    CoreTimes = collections.namedtuple("CoreTimes", ["user", "system", "idle", "nice"])
+    freq = SimpleNamespace(current=3204.0)
+    monkeypatch.setattr(
+        darwin_cpu.psutil, "cpu_times", lambda percpu=False: [CoreTimes(1.0, 1.0, 1.0, 0.0)] * 2
+    )
+    monkeypatch.setattr(
+        darwin_cpu.psutil, "cpu_freq", lambda percpu=False: [freq] if percpu else freq
+    )
+
+    assert darwin_cpu.read_cpu(None).per_core_freq_ghz is None
