@@ -1285,3 +1285,27 @@ def test_server_daemon_category(category: str, exes: list[str]) -> None:
         MockProcess(60 + i, 1, exe, exe, 0.0, 10_000_000, exe) for i, exe in enumerate(exes)
     ]
     assert _rows(processes)[category] == {p.pid for p in processes}
+
+
+def test_apple_extensions_are_not_apps_of_their_own() -> None:
+    """Extensions inside .appex bundles join a macOS category instead of each
+    making a row named after its bundle; the app itself stays an app."""
+    from perf_glance.grouping.process_groups import group_processes
+
+    exes = ["RemindersIntentsExtension", "WeatherIntents", "PowerChime", "Siri AI"]
+    processes = [MockProcess(70 + i, 1, e, e, 0.0, 1_000_000, e) for i, e in enumerate(exes)]
+    processes.append(MockProcess(80, 1, "Reminders", "Reminders", 0.0, 90_000_000, "Reminders"))
+    bundle_names = {e.lower(): e for e in exes} | {"reminders": "Reminders"}
+    groups = group_processes(processes, RAM, _minimal_config(), bundle_names)
+    rows = {g.name: {p.pid for p in g.processes} for g in groups}
+    assert rows == {"macOS Desktop": {70, 71, 72}, "macOS Siri & AI": {73}, "Reminders": {80}}
+
+
+def test_adobe_helpers_and_sshd_helpers() -> None:
+    rows = _rows([
+        MockProcess(81, 1, "Adobe Crash Processor", "Adobe Crash Processor", 0.0, 1_000_000, "x"),
+        MockProcess(82, 1, "ACCFinderSync", "ACCFinderSync", 0.0, 1_000_000, "x"),
+        MockProcess(83, 1, "sshd-session", "sshd-session", 0.0, 1_000_000, "sshd-session: u"),
+    ])
+    assert rows["Adobe Creative Cloud"] == {81, 82}
+    assert rows["Network"] == {83}

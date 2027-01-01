@@ -70,6 +70,8 @@ exe = [
   "dnsmasq",
   "avahi-daemon",
   "sshd",
+  "sshd-session",
+  "sshd-auth",
   "modemmanager",
   "lldpd",
   "snmpd",

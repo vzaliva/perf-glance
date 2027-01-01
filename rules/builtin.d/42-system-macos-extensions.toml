@@ -1,0 +1,130 @@
+schema_version = 1
+
+# Apple app extensions and background daemons.
+#
+# An executable inside a .app or .appex bundle is otherwise shown as an app
+# named after the bundle, one row each, so they must be listed here by name:
+# only `exe` entries (not `exe_prefix`) keep a process out of that fallback.
+# These files are read on Linux too, so names that mean something else there
+# (dmd, kdc, usbmuxd) are left out.
+
+[[system_category]]
+id = "sys.macos_apple_desktop"
+name = "macOS Desktop"
+exe = [
+  "MenuBarAgent", "PowerChime", "DisplayControls", "ScreenshotControls",
+  "WindowManagerControlsExtension", "SelectPerson_iOS",
+  "SettingsImportExtension", "ControlCenterSettingsIntents",
+  "DesktopSettingsIntents", "WallpaperSettingsIntents",
+  "NotificationsSettingsIntents", "BatterySettingsIntentsExtension",
+  "MouseIntentsExtension", "TrackpadIntentsExtension", "SoundIntentsExtension",
+  "DateTimeIntentsExtension", "TimeMachineSettingsIntents",
+  "AccessibilitySettingsWidgetExtension",
+  "BluetoothSettingsAppIntentsWidgetExtension",
+  "AirDropHandoffIntentsExtension", "ScreenTimeWidgetIntentsExtension",
+  "ScreenTimeSettingsDeviceActivityMonitorExtension",
+  "ScreenSharingLiveActivityAgent", "ScreenSharingLiveActivityExtension",
+  "WeatherIntents", "NewsTodayIntents", "MobileTimerIntents", "mobiletimerd",
+  "CalculatorWidget", "PrintCenterWidgetExtension.macOS",
+  "RemindersIntentsExtension", "RecordWidgetExtension",
+  "VoiceMemosSettingsWidgetExtension", "com.apple.Notes.IntentsExtension",
+  "com.apple.Notes.WidgetExtension", "IsExtensionEnabled", "stickersd",
+  "FamilyControlsAgent", "parentalcontrolsd", "ScreenTimeSettingsAgent",
+]
+
+[[system_category]]
+id = "sys.macos_apple_siri_ai"
+name = "macOS Siri & AI"
+exe = [
+  "Siri AI", "PrivateMLClientInferenceProviderService",
+  "PCCAgentClientExtension", "assistant_service", "localspeechrecognition",
+  "corespeechd_system", "speechmaintenanced", "intelligenceflowd",
+  "intelligencetasksd", "ModelCatalogAgent", "imageplaygroundd",
+  "ContextService", "ospredictiond", "ciphermld", "agentmanagerd",
+  "agentstored", "hybridsearchd", "triald_system",
+]
+
+[[system_category]]
+id = "sys.macos_apple_media"
+name = "macOS Media"
+exe = [
+  "AirPlay Receiver", "AirPlayReceiverWidgetExtension",
+  "mediaanalysisd-access", "usbaudiod",
+]
+
+[[system_category]]
+id = "sys.macos_apple_storage"
+name = "macOS Storage"
+exe = [
+  "com.apple.mail.SpotlightIndexExtension",
+  "com.apple.Notes.SpotlightIndexExtension", "spotlightknowledged.updater",
+  "spotlightknowledged.importer", "mdwrite", "apfsd", "autofsd", "automountd",
+  "filecoordinationd", "containermanagerd_system", "hdiejectd",
+  "fpassetmanagerd", "DiskUnmountWatcher",
+]
+
+[[system_category]]
+id = "sys.macos_apple_sync"
+name = "macOS Sync"
+exe = [
+  "com.apple.CloudDocs.iCloudDriveFileProvider", "replicatord",
+]
+
+[[system_category]]
+id = "sys.macos_apple_security"
+name = "macOS Security"
+exe = [
+  "adid", "AppSSODaemon", "cryptexd", "fairplaydeviceidentityd", "GSSCred",
+  "online-auth-agent", "seputil", "swtransparencyd", "taskgated",
+  "webprivacyd",
+]
+
+[[system_category]]
+id = "sys.macos_apple_network"
+name = "macOS Network"
+exe = [
+  "apsd", "remoted", "symptomsd-diag", "AssetCacheManagerService",
+  "AssetCacheTetheratorService",
+]
+
+[[system_category]]
+id = "sys.macos_apple_appstore"
+name = "macOS App Store"
+exe = [
+  "installcoordinationd", "managedappdistributionagent",
+  "managedappdistributiond", "ValidUpdater", "systemmigrationd",
+  "migrationhelper", "accessoryupdaterd", "uarpassetmanagerd",
+  "UARPAssetManagerServiceiCloud", "UARPAssetManagerServiceMobileAsset",
+  "UARPUpdaterServiceDisplay",
+]
+
+[[system_category]]
+id = "sys.macos_apple_services"
+name = "macOS Services"
+exe = [
+  "RemoteManagementAgent", "remotemanagementd", "AccountSubscriber",
+  "ASConfigurationSubscriber", "AssetCacheSubscriber",
+  "DeviceConfigurationSubscriber", "DiskManagementSubscriber",
+  "ExtensibleSSOSubscriber", "InteractiveLegacyProfilesSubscriber",
+  "LegacyProfilesSubscriber", "ManagedAppsSubscriber",
+  "ManagedConfigurationFilesSubscriber", "ManagedPreferencesSubscriber",
+  "ManagedSettingsSubscriber", "ManagementTestSubscriber",
+  "MigrationSubscriber", "NetworkExtensionSubscriber",
+  "PasscodeSettingsSubscriber", "SafariConfigurationSubscriber",
+  "ScreenSharingSubscriber", "SecuritySubscriber", "SoftwareUpdateSubscriber",
+  "DeviceConfigurationAgent", "deviceconfigurationd", "mobileactivationd",
+  "findmybeaconingd", "findmydeviced", "searchpartyd", "homeeventsd",
+  "geodMachServiceBridge",
+]
+
+[[system_category]]
+id = "sys.macos_apple_core"
+name = "macOS Core"
+exe = [
+  "appleeventsd", "coreservicesd", "coresymbolicationd", "countryd",
+  "eligibilityd", "gamepolicyd", "clocksyncd", "timed", "cloudtelemetryd",
+  "dbtelemetryd", "DPSubmissionService", "IOMFB_bics_daemon", "ioupsd",
+  "IOUserBluetoothSerialDriver", "mmaintenanced", "milod", "peakpowermanagerd",
+  "pkd", "smd", "systemstats", "systemstatusd", "usermanagerd", "warmd",
+  "watchdogd",
+]

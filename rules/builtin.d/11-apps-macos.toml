@@ -88,6 +88,16 @@ id = "app.adobe_armdc_smjob"
 exe = "com.adobe.armdc.smjobblesshelper"
 name = "Adobe Creative Cloud"
 
+[[app]]
+id = "app.adobe_crash_processor"
+exe = "adobe crash processor"
+name = "Adobe Creative Cloud"
+
+[[app]]
+id = "app.adobe_acc_finder_sync"
+exe = "accfindersync"
+name = "Adobe Creative Cloud"
+
 # CleanMyMac X
 [[app]]
 id = "app.cleanmymac_menu"
